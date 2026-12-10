@@ -2,27 +2,33 @@ document.addEventListener("DOMContentLoaded", function () {
     const alati = {
         bingo: {
             naslov: "Student Fun Zone - Bingo",
-            putanja: "bingo/bingo.html"
+            putanja: "bingo/bingo.html",
+            podrazumijevanaVisina: 880
         },
         quiz: {
             naslov: "Student Fun Zone - Kviz",
-            putanja: "quiz/quiz.html"
+            putanja: "quiz/quiz.html",
+            podrazumijevanaVisina: 820
         },
         whiteboard: {
             naslov: "Student Fun Zone - Whiteboard",
-            putanja: "white_board/white_board.html"
+            putanja: "white_board/white_board.html",
+            podrazumijevanaVisina: 780
         },
         visionboard: {
             naslov: "Student Fun Zone - Vision Board",
-            putanja: "vision_board/vision_board.html"
+            putanja: "vision_board/vision_board.html",
+            podrazumijevanaVisina: 840
         },
         kanban: {
             naslov: "Student Fun Zone - Kanban Board",
-            putanja: "kanban_board/kanban_board.html"
+            putanja: "kanban_board/kanban_board.html",
+            podrazumijevanaVisina: 820
         },
         akvarijum: {
             naslov: "Student Fun Zone - Akvarijum",
-            putanja: ""
+            putanja: "",
+            podrazumijevanaVisina: 720
         }
     };
 
@@ -31,8 +37,8 @@ document.addEventListener("DOMContentLoaded", function () {
     const radniBlok = document.getElementById("fun-zone-radni-prostor");
     const okvirIframe = document.getElementById("alat-okvir");
     const porukaIzrada = document.getElementById("alat-u-izradi");
-    const tabovi = document.querySelectorAll(".alat-tab");
     const stavkeMenija = document.querySelectorAll(".padajuci-lista a[data-alat]");
+    let aktivnaPodrazumijevanaVisina = 800;
 
     function prilagodiVisinuOkvira() {
         try {
@@ -40,14 +46,21 @@ document.addEventListener("DOMContentLoaded", function () {
             const doc = okvirIframe.contentWindow.document;
             const visina = Math.max(
                 doc.body ? doc.body.scrollHeight : 0,
-                doc.documentElement ? doc.documentElement.scrollHeight : 0,
-                680
+                doc.documentElement ? doc.documentElement.scrollHeight : 0
             );
-            okvirIframe.style.height = (visina + 30) + "px";
+            if (visina > 100) {
+                okvirIframe.style.height = (visina + 24) + "px";
+            }
         } catch (e) {
-            okvirIframe.style.height = "760px";
+            okvirIframe.style.height = aktivnaPodrazumijevanaVisina + "px";
         }
     }
+
+    window.addEventListener("message", function (event) {
+        if (event.data && event.data.tip === "visinaAlata" && typeof event.data.visina === "number") {
+            okvirIframe.style.height = (event.data.visina + 24) + "px";
+        }
+    });
 
     if (okvirIframe) {
         okvirIframe.addEventListener("load", function () {
@@ -57,14 +70,6 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     function oznaciAktivno(kljuc) {
-        tabovi.forEach(function (tab) {
-            if (tab.getAttribute("data-alat") === kljuc) {
-                tab.classList.add("aktivan");
-            } else {
-                tab.classList.remove("aktivan");
-            }
-        });
-
         stavkeMenija.forEach(function (link) {
             if (link.getAttribute("data-alat") === kljuc) {
                 link.classList.add("aktivna-stavka");
@@ -98,7 +103,8 @@ document.addEventListener("DOMContentLoaded", function () {
         if (odabrani.putanja) {
             porukaIzrada.style.display = "none";
             radniBlok.style.display = "block";
-            okvirIframe.style.height = "680px";
+            aktivnaPodrazumijevanaVisina = odabrani.podrazumijevanaVisina || 800;
+            okvirIframe.style.height = aktivnaPodrazumijevanaVisina + "px";
             okvirIframe.src = odabrani.putanja;
         } else {
             radniBlok.style.display = "none";
@@ -110,13 +116,6 @@ document.addEventListener("DOMContentLoaded", function () {
             window.history.pushState({}, "", "student_fun_zone.html?alat=" + encodeURIComponent(kljuc));
         }
     }
-
-    tabovi.forEach(function (tab) {
-        tab.addEventListener("click", function () {
-            const kljuc = tab.getAttribute("data-alat");
-            prikaziAlat(kljuc === "pocetna" ? "" : kljuc, true);
-        });
-    });
 
     stavkeMenija.forEach(function (link) {
         link.addEventListener("click", function (e) {

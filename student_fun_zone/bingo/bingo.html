@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bingo Challenge</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="bingo.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 </head>
 <body>
@@ -54,20 +54,30 @@
         <p class="rules">Skupi 5 potpisa zaredom - BINGO!</p>
         <p class="rules-sub">Svaka osoba može staviti inicijale na vaš papir samo dva puta.</p>
 
-        <button class="pdf-btn" onclick="generatePDF()">Preuzmi kao PDF</button>
+        <button class="pdf-btn" id="pdfDugme" onclick="generatePDF()">Preuzmi kao PDF</button>
     </div>
 
     <script>
         function generatePDF() {
             const element = document.getElementById('contentToConvert');
+            const dugme = document.getElementById('pdfDugme');
+            const staraSirina = element.style.maxWidth;
+
+            dugme.style.display = 'none';
+            element.style.maxWidth = '680px';
+
             const options = {
-                margin: 1,
+                margin: 0.4,
                 filename: 'Bingo.pdf',
                 image: { type: 'jpeg', quality: 0.98 },
-                html2canvas: { scale: 2 },
-                jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' }
+                html2canvas: { scale: 2, scrollY: 0, scrollX: 0 },
+                jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' }
             };
-            html2pdf().set(options).from(element).save();
+
+            html2pdf().set(options).from(element).save().then(function () {
+                element.style.maxWidth = staraSirina;
+                dugme.style.display = 'inline-block';
+            });
         }
     </script>
 

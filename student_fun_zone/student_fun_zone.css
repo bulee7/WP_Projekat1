@@ -2,6 +2,7 @@
     border-bottom: 2px solid #e0f2fe;
     padding-bottom: 10px;
     margin-bottom: 18px;
+    text-align: center;
 }
 
 .fun-zone-zaglavlje h2 {
@@ -12,8 +13,8 @@
 
 .radni-prostor-okvir {
     width: 100%;
-    border: 1px solid #cbd5e1;
-    background-color: #ffffff;
+    border: none;
+    background-color: transparent;
 }
 
 .radni-prostor-okvir iframe {
@@ -21,6 +22,7 @@
     width: 100%;
     min-height: 700px;
     border: none;
+    overflow: hidden;
 }
 
 .poruka-u-izradi {
@@ -29,4 +31,5 @@
     border: 1px solid #cbd5e1;
     border-left: 4px solid #0284c7;
     color: #0b2545;
+    text-align: center;
 }
