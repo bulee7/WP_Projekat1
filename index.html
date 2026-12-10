@@ -1,56 +1,69 @@
 <!DOCTYPE html>
-<html>
+<html lang="bs">
     <head>
         <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>Kursevi IPI</title>
         <link rel="icon" href="favicon.ico" type="image/x-icon" />
-        <link rel="stylesheet" type="text/css" href="css/tekst.css">
-        <link rel="stylesheet" type="text/css" href="css/oblikovanje.css">
-        <link rel="stylesheet" type="text/css" href="css/pozicioniranje.css">
-        <link rel="stylesheet" type="text/css" href="css/izgled.css">
+        <link rel="stylesheet" type="text/css" href="ipia/zajednicki.css" />
     </head>
     <body>
         <header>
             <div class="zaglavlje">
-                <img src="slike/logo-ipi.png" alt="Internacionalna poslovno-informaciona akademija Tuzla" />
+                <img src="ipia/logo-ipi.png" alt="Internacionalna poslovno-informaciona akademija Tuzla" />
             </div>
             <nav class="navigacija">
                 <a href="index.html" class="selected">O KURSEVIMA</a>
-                <a href="popis.html">POPIS KURSEVA</a>
-                <a href="raspored.html">RASPORED KURSEVA</a>
-                <a href="studentfunzone.html">STUDENT FUN ZONE</a>
-                <a href="kontakt.html">KONTAKT</a>
+                <a href="popis_kurseva/popis.html">POPIS KURSEVA</a>
+                <a href="raspored_kurseva/raspored.html">RASPORED KURSEVA</a>
+                <div class="meni-padajuci">
+                    <button type="button" class="meni-padajuci-dugme">STUDENT FUN ZONE <span class="meni-strelica">&#9662;</span></button>
+                    <div class="padajuci-lista">
+                        <a href="student_fun_zone/student_fun_zone.html">Početna - Fun Zone</a>
+                        <a href="student_fun_zone/student_fun_zone.html?alat=bingo">Bingo</a>
+                        <a href="student_fun_zone/student_fun_zone.html?alat=quiz">Kviz</a>
+                        <a href="student_fun_zone/student_fun_zone.html?alat=whiteboard">Whiteboard</a>
+                        <a href="student_fun_zone/student_fun_zone.html?alat=visionboard">Vision Board</a>
+                        <a href="student_fun_zone/student_fun_zone.html?alat=kanban">Kanban Board</a>
+                        <a href="student_fun_zone/student_fun_zone.html?alat=akvarijum">Akvarijum</a>
+                    </div>
+                </div>
+                <a href="kontakt/kontakt.html">KONTAKT</a>
             </nav>
         </header>
 
-        <article>
-            <h2>O kursevima</h2>
-            
-            <img src="slike/ucionica.jpg" alt="Učionica" />
+        <main class="sadrzaj-okvir">
+            <article>
+                <h2>O kursevima</h2>
 
-            <p><a href="#">IPI akademija</a> više od pet godina održava stručne kurseve iz područja ICT-a.</p>
-            
-            <p><strong>Kursevi IPI</strong> namijenjeni su svima zainteresiranima za stjecanje osnovnih znanja o upotrebi informacijsko-komunikacijskih tehnologija.</p>
+                <img src="ucionica.jpg" alt="Učionica" />
 
-            <p>Kursevi su podijeljeni u nekoliko skupina:</p>
-            <ul>
-                <li>kursevi iz osnova upotrebe računara i <a href="#">Interneta</a></li>
-                <li>kursevi o <em>web</em>-tehnologijama, izradi <em>web</em>-stranica i <em>web</em>-sjedišta</li>
-                <li>kursevi o informatičkoj sigurnosti</li>
-                <li>uvodni kursevi o <a href="#">Linuxu</a> i drugi.</li>
-            </ul>
+                <p><a href="#">IPI akademija</a> više od pet godina održava stručne kurseve iz područja ICT-a.</p>
 
-            <p>Kursevi se održavaju u moderno opremljenim, klimatiziranim učionicama veličine 50m².</p>
+                <p><strong>Kursevi IPI</strong> namijenjeni su svima zainteresiranima za stjecanje osnovnih znanja o upotrebi informacijsko-komunikacijskih tehnologija.</p>
 
-            <p>Na osnovne kurseve mogu se prijaviti svi zainteresirani polaznici. Za polaznike koji su članovi akademske zajednice (studenti, nastavnici te zaposlenici visokih učilišta i javnih znanstvenih instituta) osigurane su posebne pogodnosti (znatno niže cijene ili <strong>besplatni kursevi</strong>), a neke od pogodnosti primjenjuju se i na polaznike koji nisu članovi akademske zajednice. I za nezaposlene su osigurani popusti za pohađanje kurseva.</p>
+                <p>Kursevi su podijeljeni u nekoliko skupina:</p>
+                <ul>
+                    <li>kursevi iz osnova upotrebe računara i <a href="#">Interneta</a></li>
+                    <li>kursevi o <em>web</em>-tehnologijama, izradi <em>web</em>-stranica i <em>web</em>-sjedišta</li>
+                    <li>kursevi o informatičkoj sigurnosti</li>
+                    <li>uvodni kursevi o <a href="#">Linuxu</a> i drugi.</li>
+                </ul>
 
-            <p>Objavljen je <a href="raspored.html">raspored kurseva</a> za tekući mjesec.</p>
+                <p>Kursevi se održavaju u moderno opremljenim, klimatiziranim učionicama veličine 50m².</p>
 
-            <p>Za sva pitanja vezano za kurseve obratite se na <em>e-mail</em> adresu <a href="mailto:info@ipi-akademija.ba">info@ipi-akademija.ba</a>.</p>
-        </article>
+                <p>Na osnovne kurseve mogu se prijaviti svi zainteresirani polaznici. Za polaznike koji su članovi akademske zajednice (studenti, nastavnici te zaposlenici visokih učilišta i javnih znanstvenih instituta) osigurane su posebne pogodnosti (znatno niže cijene ili <strong>besplatni kursevi</strong>), a neke od pogodnosti primjenjuju se i na polaznike koji nisu članovi akademske zajednice. I za nezaposlene su osigurani popusti za pohađanje kurseva.</p>
+
+                <p>Objavljen je <a href="raspored_kurseva/raspored.html">raspored kurseva</a> za tekući mjesec.</p>
+
+                <p>Za sva pitanja vezano za kurseve obratite se na <em>e-mail</em> adresu <a href="mailto:info@ipi-akademija.ba">info@ipi-akademija.ba</a>.</p>
+            </article>
+        </main>
 
         <footer>
             <p>&copy; Internacionalna poslovno-informaciona akademija Tuzla</p>
         </footer>
+
+        <script src="ipia/meni.js"></script>
     </body>
 </html>
