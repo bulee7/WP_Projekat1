@@ -1,26 +1,51 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bs">
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Vision Board</title>
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="vision_board.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 </head>
 <body>
-    <h1>Student Fun Zone - Vision Board</h1>
-    <div class="toolbar">
-        <button id="addNoteBtn">+ Post It</button>
-        <button id="addImageBtn">+ Slika</button>
-        <button id="addQuoteBtn">+ Citat</button>
-        <button id="saveBtn">💾 Snimi</button>
-        <button id="clearBtn">🗑️ Očisti ploču</button>
+    <div class="vb-okvir" id="glavniOkvir">
+        <div class="vb-zaglavlje">
+            <h1>Student Fun Zone - Vision Board</h1>
+        </div>
+
+        <div class="toolbar">
+            <button type="button" id="addNoteBtn" class="narandzasto-dugme">+ Post It</button>
+            <button type="button" id="addImageBtn" class="narandzasto-dugme">+ Slika</button>
+            <button type="button" id="addQuoteBtn" class="narandzasto-dugme">+ Citat</button>
+            <button type="button" id="clearBtn" class="narandzasto-dugme">Očisti ploču</button>
+        </div>
+
+        <div class="ploca-omotac">
+            <div id="board"></div>
+        </div>
+
+        <div class="donja-traka">
+            <button type="button" id="pdfBtn" class="narandzasto-dugme">Sačuvaj kao PDF</button>
+            <button type="button" id="pngBtn" class="narandzasto-dugme">Snimi kao PNG</button>
+            <button type="button" id="mailBtn" class="narandzasto-dugme">Pošalji mailom</button>
+        </div>
     </div>
 
-    <div id="board"></div>
-
-    <footer>
-        <p>Web programiranje 2025 © Internacionalna poslovno-informaciona akademija Tuzla</p>
-    </footer>
-    <script src="javascript.js"></script>
+    <div class="modal-pozadina" id="mailModal">
+        <div class="modal-okvir">
+            <h3>Pošalji Vision Board mailom</h3>
+            <p>Unesite e-mail adresu primaoca:</p>
+            <input type="email" id="primalacEmail" placeholder="primjer@ipi-akademija.ba" required>
+            <p class="modal-greska" id="mailGreska"></p>
+            <div class="modal-dugmad">
+                <button type="button" id="posaljiMailBtn" class="modal-posalji">Pošalji</button>
+                <button type="button" id="ponistiMailBtn" class="modal-ponisti">Poništi</button>
+            </div>
+        </div>
+    </div>
+	
+	<script src="slike_baza.js"></script>
+    <script src="vision_board.js"></script>
+    <script src="vision_board.js"></script>
 </body>
 </html>

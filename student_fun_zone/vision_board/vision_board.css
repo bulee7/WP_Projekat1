@@ -1,59 +1,100 @@
+* {
+    box-sizing: border-box;
+}
+
+html,
 body {
     margin: 0;
-    font-family: "Segoe UI", Tahoma, sans-serif;
-    background: #e3d7b4;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    height: 100vh;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #0b2545;
+    color: #0b2545;
     overflow: hidden;
 }
 
+.vb-okvir {
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: #0b2545;
+    padding-bottom: 24px;
+}
+
+.vb-zaglavlje {
+    width: 100%;
+    background-color: #0b2545;
+    padding: 13px 20px;
+    text-align: center;
+    border-bottom: 3px solid #f97316;
+}
+
 h1 {
-    margin-top: 15px;
-    color: #4b382a;
-    text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.2);
+    margin: 0;
+    color: #ffffff;
+    font-size: 1.55rem;
+    letter-spacing: 2px;
 }
 
 .toolbar {
-    background: rgba(255, 255, 255, 0.9);
-    padding: 10px 20px;
-    border-radius: 12px;
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
     display: flex;
-    gap: 10px;
-    margin: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin: 16px 0 14px 0;
     position: relative;
-    z-index: 2;
+    z-index: 20;
 }
 
-button {
-    background: #8b5e3c;
-    color: white;
+.narandzasto-dugme {
+    background-color: #f97316;
+    color: #ffffff;
     border: none;
-    border-radius: 8px;
-    padding: 8px 12px;
+    padding: 11px 20px;
     font-size: 14px;
+    font-weight: bold;
     cursor: pointer;
-    transition: background 0.2s;
+    transition: background-color 0.2s ease;
 }
 
-button:hover {
-    background: #70472b;
+.narandzasto-dugme:hover {
+    background-color: #ea580c;
+}
+
+.ploca-omotac {
+    width: 92%;
+    max-width: 1220px;
+    display: flex;
+    justify-content: center;
 }
 
 #board {
     position: relative;
-    width: 90%;
-    flex-grow: 1;
-    background: url('pluto.png');
+    width: 100%;
+    height: 520px;
+    background-color: #d6b68c;
+    background-image: url('pluto.png');
     background-size: cover;
-    border-radius: 12px;
-    box-shadow: inset 0 4px 15px rgba(0, 0, 0, 0.3);
+    background-position: center;
+    border: 3px solid #0284c7;
+    box-shadow: inset 0 4px 15px rgba(0, 0, 0, 0.35), 0 8px 22px rgba(0, 0, 0, 0.35);
     overflow: hidden;
 }
 
-.note, .quote, .pinned-img {
+.donja-traka {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 18px;
+}
+
+.note,
+.quote,
+.pinned-img {
     position: absolute;
     padding: 10px;
     border-radius: 8px;
@@ -72,8 +113,8 @@ button:hover {
 
 .note[contenteditable="true"] {
     outline: none;
-    min-width: 100px;
-    min-height: 60px;
+    min-width: 110px;
+    min-height: 65px;
     font-size: 14px;
 }
 
@@ -83,19 +124,17 @@ button:hover {
     background: #fff5e6;
     font-style: italic;
     text-align: center;
-    width: 200px;
+    width: 210px;
+}
+
+.pinned-img {
+    box-shadow: none;
 }
 
 .pinned-img img {
     width: 120px;
     height: auto;
     border-radius: 8px;
-}
-
-footer {
-    font-size: 13px;
-    color: #5b4636;
-    margin: 10px;
 }
 
 .delete-btn {
@@ -110,6 +149,7 @@ footer {
     cursor: pointer;
     opacity: 0;
     z-index: 1000;
+    padding: 0;
     transition: opacity 0.2s ease, color 0.2s ease, transform 0.1s ease;
     text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.6);
 }
@@ -140,6 +180,89 @@ footer {
     outline: none;
 }
 
-.pinned-img {
-    box-shadow: 0 0px 0px rgba(0, 0, 0, 0.3);
+.modal-pozadina {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(11, 37, 69, 0.65);
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+}
+
+.modal-pozadina.otvoren {
+    display: flex;
+}
+
+.modal-okvir {
+    background-color: #ffffff;
+    border: 2px solid #0b2545;
+    border-top: 5px solid #f97316;
+    padding: 22px 26px;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+}
+
+.modal-okvir h3 {
+    margin: 0 0 8px 0;
+    color: #0b2545;
+    font-size: 1.15rem;
+}
+
+.modal-okvir p {
+    margin: 0 0 12px 0;
+    font-size: 0.92rem;
+    color: #334155;
+}
+
+.modal-okvir input[type="email"] {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #0284c7;
+    font-size: 0.95rem;
+    color: #0b2545;
+    margin-bottom: 8px;
+}
+
+.modal-greska {
+    color: #dc2626 !important;
+    font-size: 0.84rem !important;
+    font-weight: bold;
+    min-height: 18px;
+    margin-bottom: 10px !important;
+}
+
+.modal-dugmad {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.modal-posalji {
+    background-color: #f97316;
+    color: #ffffff;
+    border: none;
+    padding: 9px 18px;
+    font-size: 0.92rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.modal-posalji:hover {
+    background-color: #ea580c;
+}
+
+.modal-ponisti {
+    background-color: #0284c7;
+    color: #ffffff;
+    border: none;
+    padding: 9px 18px;
+    font-size: 0.92rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.modal-ponisti:hover {
+    background-color: #0369a1;
 }
