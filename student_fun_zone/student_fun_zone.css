@@ -1,0 +1,32 @@
+.fun-zone-zaglavlje {
+    border-bottom: 2px solid #e0f2fe;
+    padding-bottom: 10px;
+    margin-bottom: 18px;
+}
+
+.fun-zone-zaglavlje h2 {
+    margin: 0;
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.radni-prostor-okvir {
+    width: 100%;
+    border: 1px solid #cbd5e1;
+    background-color: #ffffff;
+}
+
+.radni-prostor-okvir iframe {
+    display: block;
+    width: 100%;
+    min-height: 700px;
+    border: none;
+}
+
+.poruka-u-izradi {
+    padding: 24px;
+    background-color: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-left: 4px solid #0284c7;
+    color: #0b2545;
+}

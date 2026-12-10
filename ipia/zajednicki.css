@@ -5,7 +5,7 @@
 body {
     margin: 0;
     padding: 0;
-    background-color: #f1f5f9;
+    background-color: #ffffff;
     color: #1e293b;
     font-family: Arial, Helvetica, sans-serif;
     line-height: 1.6;
@@ -137,13 +137,11 @@ a:hover {
 }
 
 .sadrzaj-okvir {
-    max-width: 1120px;
-    margin: 28px auto;
-    padding: 26px 28px;
+    width: 100%;
+    margin: 0;
+    padding: 28px 40px;
     background-color: #ffffff;
-    border: 1px solid #cbd5e1;
-    border-top: 4px solid #0284c7;
-    min-height: 55vh;
+    min-height: 60vh;
 }
 
 .sadrzaj-okvir h1,
@@ -201,7 +199,7 @@ footer {
     padding: 15px 20px;
     font-size: 13px;
     border-top: 3px solid #f97316;
-    margin-top: 40px;
+    margin-top: 24px;
 }
 
 footer p {
@@ -230,7 +228,6 @@ footer p {
     }
 
     .sadrzaj-okvir {
-        margin: 16px 12px;
-        padding: 18px 16px;
+        padding: 20px 16px;
     }
 }
