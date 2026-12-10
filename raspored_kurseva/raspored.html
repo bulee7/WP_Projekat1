@@ -1,126 +1,228 @@
 ﻿<!DOCTYPE html>
-<html>
-    <head>
-        <meta charset="utf-8" />
-        <title>IPI kursevi</title>
-        <link rel="icon" href="favicon.ico" type="image/x-icon" />
-        <link rel="stylesheet" type="text/css" href="css/tekst.css">
-        <link rel="stylesheet" type="text/css" href="css/oblikovanje.css">
-        <link rel="stylesheet" type="text/css" href="css/pozicioniranje.css">
-        <link rel="stylesheet" type="text/css" href="css/tablice.css">
-        <link rel="stylesheet" type="text/css" href="css/izgled.css">
-    </head>
-    <body>
-        <header>
-            <div class="zaglavlje">
-                <img src="slike/logo-ipi.png" alt="IPI kursevi" />
-                <p>
-                    IPI akademija više od pet godina održava stručne kurseve iz područja informacijskih i komunikacijskih tehnologija (ICT).
-                </p>
-            </div>
-            <nav class="navigacija">
-                <a href="index.html">Početna</a>
-                <a href="srce.html">O IPI-ju</a>
-                <a href="tecajevi.html">Kursevi</a>
-                <a href="raspored.html" class="selected">Raspored</a>
-                <a href="prijava.html">Prijava</a>
-            </nav>
-        </header>
-        
-        <div class="glavno"><!--
-     --><div class="lijevi">
-            </div><!--
-     --><div class="srednji">
-                <article class="clanak">
-                    <h2>Raspored kurseva u septembru</h2>
-                    <table>
-                        <tr>
-                            <th>Kurs</th>
-                            <th>Početak</th>
-                            <th>Sat</th>
-                            <th>Trajanje</th>
-                            <th>Učionica</th>
-                        </tr>
-                        <tr>
-                            <td>ECDL M5: Upotreba baza podataka (Access 2010) (E504)</td>
-                            <td>Ponedjeljak, 15.09.2014.</td>
-                            <td>09:00</td>
-                            <td>4 x 4</td>
-                            <td>IPI-A</td>
-                        </tr>
-                        <tr>
-                            <td>ECDL M3: Obrada teksta (Word 2010) (E304)</td>
-                            <td>Ponedjeljak, 15.09.2014.</td>
-                            <td>17:30</td>
-                            <td>4 x 4</td>
-                            <td>IPI-B</td>
-                        </tr>
-                        <tr>
-                            <td>Wordionica ili kako oblikovati seminarski rad (R100)</td>
-                            <td>Četvrtak, 18.09.2014.</td>
-                            <td>09:00</td>
-                            <td>1 x 5</td>
-                            <td>IPI-E1</td>
-                        </tr>
-                        <tr>
-                            <td>ECDL M6: Prezentacije (PowerPoint 2010) - vikend kurs (E604)</td>
-                            <td>Subota, 20.09.2014.</td>
-                            <td>09:00</td>
-                            <td>2 x 6</td>
-                            <td>IPI-B</td>
-                        </tr>
-                        <tr>
-                            <td>ECDL AM4: Proračunske tablice - napredna razina (Excel 2010) - vikend kurs (E414)</td>
-                            <td>Subota, 20.09.2014.</td>
-                            <td>09:00</td>
-                            <td>2 x 8</td>
-                            <td>IPI-B</td>
-                        </tr>
-                        <tr>
-                            <td>ECDL AM5: Baze podataka - napredna razina (Access 2010) (E514)</td>
-                            <td>Ponedjeljak, 29.09.2014.</td>
-                            <td>09:00</td>
-                            <td>4 x 4</td>
-                            <td>IPI-A</td>
-                        </tr>
-                        <tr>
-                            <td>Prvi koraci u SAS-u (S100)</td>
-                            <td>Ponedjeljak, 29.09.2014.</td>
-                            <td>14:00</td>
-                            <td>5 x 6</td>
-                            <td>IPI-B</td>
-                        </tr>
-                        <tr>
-                            <td>Exceliranje ili kako izraditi tablice, grafikone i formule (R200)</td>
-                            <td>Utorak, 30.09.2014.</td>
-                            <td>09:00</td>
-                            <td>1 x 5</td>
-                            <td>IPI-E1</td>
-                        </tr>
-                    </table>
-                </article>
-            </div><!--
-     --><div class="desni">
-                <div class="kontakt">
-                    <h3>Kontakt</h3>
-                    <p class="telefon"><strong>telefon:</strong> +387 35 258 454 </p>
-                    <p class="email"><strong>e-mail:</strong> <a href="mailto:info@ipi-akademija.ba">info@ipi-akademija.ba</a></p>
-                    <p class="radno-vrijeme"><strong>radno vrijeme:</strong> radnim danom od 8:00 do 16:00</p>
+<html lang="bs">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Raspored kurseva - Kursevi IPI</title>
+    <link rel="icon" href="../favicon.ico" type="image/x-icon" />
+    <link rel="stylesheet" type="text/css" href="../ipia/zajednicki.css" />
+    <link rel="stylesheet" type="text/css" href="raspored.css" />
+</head>
+<body>
+    <header>
+        <div class="zaglavlje">
+            <img src="../ipia/logo-ipi.png" alt="Internacionalna poslovno-informaciona akademija Tuzla" />
+        </div>
+        <nav class="navigacija">
+            <a href="../index.html">O KURSEVIMA</a>
+            <a href="../popis_kurseva/popis.html">POPIS KURSEVA</a>
+            <a href="raspored.html" class="selected">RASPORED KURSEVA</a>
+            <div class="meni-padajuci">
+                <button type="button" class="meni-padajuci-dugme">STUDENT FUN ZONE <span class="meni-strelica">&#9662;</span></button>
+                <div class="padajuci-lista">
+                    <a href="../student_fun_zone/student_fun_zone.html">Početna - Fun Zone</a>
+                    <a href="../student_fun_zone/student_fun_zone.html?alat=bingo">Bingo</a>
+                    <a href="../student_fun_zone/student_fun_zone.html?alat=quiz">Kviz</a>
+                    <a href="../student_fun_zone/student_fun_zone.html?alat=whiteboard">Whiteboard</a>
+                    <a href="../student_fun_zone/student_fun_zone.html?alat=visionboard">Vision Board</a>
+                    <a href="../student_fun_zone/student_fun_zone.html?alat=kanban">Kanban Board</a>
+                    <a href="../student_fun_zone/student_fun_zone.html?alat=akvarijum">Akvarijum</a>
                 </div>
-                <a class="rss" href="https://ipi-akademija.ba/kontakt">RSS kanal IPI akademija</a>
-            </div><!--
-     --></div>     
-        
-        <footer>
-            <div class="podnozje">
-                <a href="#">IPI</a>
-                <a href="#">ECDL ispitni centar</a>
-                <a href="#">EUCIP ispitni centar</a>
-                <a href="#">Linux akademija</a>
-                <a href="#">Microsoftova IT akademija</a>
-                <a href="#">Ciscova akademija</a>
-                <a href="#">SAS kursevi</a>
             </div>
-        </footer>
-    </body>
+            <a href="../kontakt/kontakt.html">KONTAKT</a>
+        </nav>
+    </header>
+
+    <main class="raspored-glavno">
+        <section class="uvod-sekcija">
+            <h1>Raspored kurseva u tekućem ciklusu</h1>
+            <p>
+                Na Internacionalnoj poslovno-informacionoj akademiji Tuzla organizujemo stručne i praktično orijentisane kurseve iz oblasti savremenih informaciono-komunikacijskih tehnologija. Među najtraženijim programima ističu se međunarodno priznati ECDL moduli, napredna obrada podataka u tabelarnim proračunima i bazama podataka, te specijalizovane radionice za akademsko i poslovno pisanje. Nastava se odvija u malim grupama unutar savremeno opremljenih informatičkih kabineta, uz stalnu podršku predavača i rad na stvarnim primjerima. Bez obzira na to da li želite unaprijediti postojeće digitalne vještine ili steći novu kvalifikaciju za tržište rada, naši termini su prilagođeni studentima i zaposlenim polaznicima. Pregledajte aktuelni raspored u nastavku i odaberite program koji najviše odgovara vašim ciljevima.
+            </p>
+        </section>
+
+        <section class="citat-banner">
+            <div class="citat-slika">
+                <img src="../ucionica.jpg" alt="Informatički kabinet IPI Akademije Tuzla" />
+            </div>
+            <div class="citat-sadrzaj">
+                <div class="citat-naslov-red">
+                    <h2>Znanje je jedino bogatstvo koje se dijeljenjem uvećava</h2>
+                </div>
+                <blockquote>
+                    „Učenje nikada ne iscrpljuje um — svaka nova vještina otvara vrata novim prilikama u nauci, tehnologiji i savremenom poslovanju.”
+                </blockquote>
+                <span class="citat-autor">IPI Akademija Tuzla • Centar za cjeloživotno učenje</span>
+                <div class="citat-akcija">
+                    <a href="#lista-kurseva" class="citat-dugme">Pogledaj termine kurseva</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="ponuda-uvod" id="lista-kurseva">
+            <h2>Koje Vam kurseve nudimo?</h2>
+            <p>
+                U ovom ciklusu izdvajamo četiri najtraženija programa iz oblasti <strong>relacionih baza podataka (Access)</strong>, <strong>naprednih proračunskih tablica (Excel)</strong>, <strong>oblikovanja stručnih i seminarskih radova (Wordionica)</strong> te <strong>poslovnih prezentacija (PowerPoint)</strong>. Svaki kurs uključuje praktične vježbe, radne materijale i potvrdu o uspješno završenoj obuci.
+            </p>
+        </section>
+
+        <section class="smashing-raspored">
+            <ul class="kursevi-lista">
+                <li class="kurs-stavka">
+                    <div class="kurs-lijevo">
+                        <div class="kurs-slika-okvir">
+                            <img src="sql.jpg" alt="ECDL M5 Baze podataka" />
+                            <span class="slika-oznaka">E504 • IPI-A</span>
+                        </div>
+                        <div class="kurs-meta-ispod">
+                            <span class="meta-labela">TERMIN POČETKA</span>
+                            <strong>15.09. • 09:00 h</strong>
+                        </div>
+                    </div>
+
+                    <div class="kurs-desno">
+                        <h3>ECDL M5: Upotreba baza podataka (Access)</h3>
+                        <p class="kurs-termin-linija">
+                            Ponedjeljak, 15.09. • Početak u 09:00 h • Trajanje: 4 x 4 školska časa
+                        </p>
+                        <p class="kurs-podnaslov">
+                            Projektovanje tabela, relacija, upita i izvještaja za efikasno upravljanje podacima.
+                        </p>
+                        <p class="kurs-opis">
+                            Polaznici kroz praktične zadatke savladavaju logiku relacionih baza podataka, kreiranje primarnih ključeva, povezivanje tabela i izradu složenih upita za filtriranje informacija. Poseban fokus stavljen je na izradu preglednih obrazaca za unos i profesionalnih izvještaja spremnih za poslovnu upotrebu.
+                        </p>
+                        <div class="kurs-linkovi">
+                            <button type="button" class="link-detalji" data-detalji="detalji-e504">Detalji programa</button>
+                            <span class="link-razdjelnik">ili</span>
+                            <a href="../kontakt/kontakt.html" class="link-prijava">Prijavi se na kurs &rarr;</a>
+                        </div>
+                        <div class="detalji-okvir" id="detalji-e504">
+                            <strong>Šta je uključeno:</strong> Radni materijali i baze za vježbu, priprema za ECDL M5 ispit, maksimalno 12 polaznika u grupi (kabinet IPI-A).
+                        </div>
+                    </div>
+                </li>
+
+                <li class="kurs-stavka">
+                    <div class="kurs-lijevo">
+                        <div class="kurs-slika-okvir narandzasti-okvir">
+                            <img src="word.jpg" alt="Wordionica seminarski rad" />
+                            <span class="slika-oznaka">R100 • IPI-E1</span>
+                        </div>
+                        <div class="kurs-meta-ispod">
+                            <span class="meta-labela">TERMIN POČETKA</span>
+                            <strong>18.09. • 09:00 h</strong>
+                        </div>
+                    </div>
+
+                    <div class="kurs-desno">
+                        <h3>Wordionica: Kako oblikovati seminarski i završni rad</h3>
+                        <p class="kurs-termin-linija">
+                            Četvrtak, 18.09. • Početak u 09:00 h • Trajanje: 1 x 5 školskih časova
+                        </p>
+                        <p class="kurs-podnaslov">
+                            Automatski sadržaj, numeracija stranica, citiranje literature i akademski standardi.
+                        </p>
+                        <p class="kurs-opis">
+                            Intenzivna praktična radionica namijenjena studentima i svima koji pišu stručne dokumente. Naučit ćete kako pravilno koristiti stilove naslova, odvojiti numeraciju uvodnih stranica od glavnog dijela teksta, automatski generisati popis slika i tabela te uredno navoditi izvore bez ručnog prepravljanja.
+                        </p>
+                        <div class="kurs-linkovi">
+                            <button type="button" class="link-detalji" data-detalji="detalji-r100">Detalji programa</button>
+                            <span class="link-razdjelnik">ili</span>
+                            <a href="../kontakt/kontakt.html" class="link-prijava">Prijavi se na kurs &rarr;</a>
+                        </div>
+                        <div class="detalji-okvir" id="detalji-r100">
+                            <strong>Šta je uključeno:</strong> Gotov šablon za seminarske i diplomske radove, praktična vježba na primjeru dokumenta, potvrda o učešću (kabinet IPI-E1).
+                        </div>
+                    </div>
+                </li>
+
+                <li class="kurs-stavka">
+                    <div class="kurs-lijevo">
+                        <div class="kurs-slika-okvir">
+                            <img src="excel.jpg" alt="ECDL AM4 Napredni Excel" />
+                            <span class="slika-oznaka">E414 • IPI-B</span>
+                        </div>
+                        <div class="kurs-meta-ispod">
+                            <span class="meta-labela">VIKEND KURS</span>
+                            <strong>20.09. • 09:00 h</strong>
+                        </div>
+                    </div>
+
+                    <div class="kurs-desno">
+                        <h3>ECDL AM4: Proračunske tablice – napredni Excel</h3>
+                        <p class="kurs-termin-linija">
+                            Subota, 20.09. • Početak u 09:00 h • Trajanje: 2 x 8 školskih časova
+                        </p>
+                        <p class="kurs-podnaslov">
+                            Napredne funkcije, Pivot tabele, analiza podataka i automatizacija izvještavanja.
+                        </p>
+                        <p class="kurs-opis">
+                            Program je kreiran za polaznike koji već poznaju osnove Excela i žele ovladati naprednim alatima za poslovnu analitiku. Obrađuju se ugniježđene logičke i pretraživačke funkcije (VLOOKUP, INDEX/MATCH, IF), dinamičke Pivot tabele, uslovno oblikovanje i zaštita radnih listova.
+                        </p>
+                        <div class="kurs-linkovi">
+                            <button type="button" class="link-detalji" data-detalji="detalji-e414">Detalji programa</button>
+                            <span class="link-razdjelnik">ili</span>
+                            <a href="../kontakt/kontakt.html" class="link-prijava">Prijavi se na kurs &rarr;</a>
+                        </div>
+                        <div class="detalji-okvir" id="detalji-e414">
+                            <strong>Šta je uključeno:</strong> Set poslovnih tabela za analizu, vikend raspored prilagođen zaposlenima, priprema za ECDL Advanced certifikat (kabinet IPI-B).
+                        </div>
+                    </div>
+                </li>
+
+                <li class="kurs-stavka">
+                    <div class="kurs-lijevo">
+                        <div class="kurs-slika-okvir narandzasti-okvir">
+                            <img src="powerpoint.jpg" alt="ECDL M6 Poslovne prezentacije" />
+                            <span class="slika-oznaka">E604 • IPI-B</span>
+                        </div>
+                        <div class="kurs-meta-ispod">
+                            <span class="meta-labela">VIKEND KURS</span>
+                            <strong>20.09. • 09:00 h</strong>
+                        </div>
+                    </div>
+
+                    <div class="kurs-desno">
+                        <h3>ECDL M6: Poslovne prezentacije (PowerPoint)</h3>
+                        <p class="kurs-termin-linija">
+                            Subota, 20.09. • Početak u 09:00 h • Trajanje: 2 x 6 školskih časova
+                        </p>
+                        <p class="kurs-podnaslov">
+                            Vizuelno oblikovanje slajdova, infografike, master predlošci i javni nastup.
+                        </p>
+                        <p class="kurs-opis">
+                            Naučite kako kompleksne ideje i podatke pretvoriti u jasne, uvjerljive i vizuelno dosljedne prezentacije. Polaznici uče rad sa Slide Master predlošcima, integraciju grafikona i multimedije, umjerenu primjenu animacija te pripremu prezentacije za odbranu radova ili poslovne sastanke.
+                        </p>
+                        <div class="kurs-linkovi">
+                            <button type="button" class="link-detalji" data-detalji="detalji-e604">Detalji programa</button>
+                            <span class="link-razdjelnik">ili</span>
+                            <a href="../kontakt/kontakt.html" class="link-prijava">Prijavi se na kurs &rarr;</a>
+                        </div>
+                        <div class="detalji-okvir" id="detalji-e604">
+                            <strong>Šta je uključeno:</strong> Praktična izrada završne prezentacije, savjeti za vizuelnu hijerarhiju slajdova, priprema za ECDL M6 ispit (kabinet IPI-B).
+                        </div>
+                    </div>
+                </li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; Internacionalna poslovno-informaciona akademija Tuzla</p>
+    </footer>
+
+    <script src="../ipia/meni.js"></script>
+    <script>
+        document.querySelectorAll(".link-detalji").forEach(function (dugme) {
+            dugme.addEventListener("click", function () {
+                const ciljId = dugme.getAttribute("data-detalji");
+                const okvir = document.getElementById(ciljId);
+                if (!okvir) return;
+                const otvoren = okvir.style.display === "block";
+                okvir.style.display = otvoren ? "none" : "block";
+                dugme.textContent = otvoren ? "Detalji programa" : "Sakrij detalje";
+            });
+        });
+    </script>
+</body>
 </html>

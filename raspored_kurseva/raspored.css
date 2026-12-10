@@ -1,0 +1,363 @@
+body {
+    background-color: #ffffff;
+    color: #0b2545;
+}
+
+.raspored-glavno {
+    max-width: 1140px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 40px 24px 56px 24px;
+    box-sizing: border-box;
+}
+
+.uvod-sekcija {
+    margin-bottom: 36px;
+}
+
+.uvod-sekcija h1 {
+    margin: 0 0 16px 0;
+    font-size: 2.2rem;
+    color: #0b2545;
+    line-height: 1.2;
+}
+
+.uvod-sekcija p {
+    margin: 0;
+    font-size: 1.02rem;
+    line-height: 1.72;
+    color: #334155;
+    text-align: justify;
+}
+
+.citat-banner {
+    display: flex;
+    align-items: stretch;
+    background-color: #0b2545;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 10px 26px rgba(11, 37, 69, 0.22);
+    border-bottom: 4px solid #f97316;
+    margin-bottom: 52px;
+    min-height: 250px;
+}
+
+.citat-slika {
+    position: relative;
+    width: 42%;
+    min-width: 300px;
+    overflow: hidden;
+}
+
+.citat-slika img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.citat-slika::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: -36px;
+    width: 72px;
+    height: 100%;
+    background-color: #0b2545;
+    transform: skewX(-12deg);
+}
+
+.citat-sadrzaj {
+    flex: 1;
+    padding: 32px 38px 32px 26px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    color: #ffffff;
+    z-index: 1;
+}
+
+.citat-naslov-red {
+    margin-bottom: 12px;
+}
+
+.citat-naslov-red h2 {
+    margin: 0;
+    font-size: 1.55rem;
+    font-style: italic;
+    font-weight: bold;
+    color: #7dd3fc;
+    line-height: 1.25;
+}
+
+.citat-sadrzaj blockquote {
+    margin: 0 0 12px 0;
+    padding: 0;
+    font-size: 1.02rem;
+    line-height: 1.6;
+    color: #e2e8f0;
+}
+
+.citat-autor {
+    font-size: 0.85rem;
+    font-weight: bold;
+    color: #7dd3fc;
+    margin-bottom: 20px;
+}
+
+.citat-akcija {
+    text-align: center;
+}
+
+.citat-dugme {
+    display: inline-block;
+    background-color: #f97316;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 0.94rem;
+    padding: 11px 24px;
+    border-radius: 999px;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.citat-dugme:hover {
+    background-color: #ea580c;
+    transform: translateY(-1px);
+}
+
+.ponuda-uvod {
+    border-left: 5px solid #f97316;
+    padding-left: 20px;
+    margin-top: 12px;
+    margin-bottom: 34px;
+}
+
+.ponuda-uvod h2 {
+    margin: 0 0 16px 0;
+    font-size: 2.05rem;
+    color: #0b2545;
+    line-height: 1.2;
+}
+
+.ponuda-uvod p {
+    margin: 0;
+    font-size: 1.03rem;
+    line-height: 1.7;
+    color: #334155;
+}
+
+.smashing-raspored {
+    background-color: #0b2545;
+    border-radius: 12px;
+    border-top: 5px solid #f97316;
+    padding: 12px 36px 24px 36px;
+    box-shadow: 0 10px 28px rgba(11, 37, 69, 0.2);
+}
+
+.kursevi-lista {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.kurs-stavka {
+    display: flex;
+    align-items: flex-start;
+    gap: 38px;
+    padding: 34px 0;
+    border-bottom: 1px solid rgba(125, 211, 252, 0.22);
+}
+
+.kurs-stavka:last-child {
+    border-bottom: none;
+}
+
+.kurs-lijevo {
+    width: 195px;
+    min-width: 195px;
+    text-align: center;
+    padding-top: 4px;
+}
+
+.kurs-slika-okvir {
+    position: relative;
+    width: 168px;
+    height: 168px;
+    margin: 0 auto 14px auto;
+    border: 3px solid #0284c7;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+    background-color: #0f172a;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.kurs-stavka:hover .kurs-slika-okvir {
+    transform: translateY(-2px);
+}
+
+.narandzasti-okvir {
+    border-color: #f97316;
+}
+
+.kurs-slika-okvir img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.slika-oznaka {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-color: rgba(11, 37, 69, 0.9);
+    color: #ffffff;
+    font-size: 0.78rem;
+    font-weight: bold;
+    letter-spacing: 0.6px;
+    padding: 5px 8px;
+    border-top: 2px solid #f97316;
+}
+
+.kurs-meta-ispod {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.meta-labela {
+    font-size: 0.72rem;
+    letter-spacing: 1.2px;
+    color: #94a3b8;
+    font-weight: bold;
+}
+
+.kurs-meta-ispod strong {
+    font-size: 0.96rem;
+    color: #7dd3fc;
+    text-decoration: underline;
+    text-decoration-color: #f97316;
+    text-underline-offset: 4px;
+}
+
+.kurs-desno {
+    flex: 1;
+    color: #ffffff;
+}
+
+.kurs-desno h3 {
+    margin: 0 0 8px 0;
+    font-size: 1.5rem;
+    color: #7dd3fc;
+    text-decoration: underline;
+    text-decoration-color: rgba(125, 211, 252, 0.45);
+    text-underline-offset: 5px;
+    line-height: 1.25;
+}
+
+.kurs-termin-linija {
+    margin: 0 0 6px 0;
+    font-size: 0.96rem;
+    font-weight: bold;
+    color: #ffffff;
+}
+
+.kurs-podnaslov {
+    margin: 0 0 14px 0;
+    font-size: 0.95rem;
+    font-style: italic;
+    color: #fdba74;
+}
+
+.kurs-opis {
+    margin: 0 0 18px 0;
+    font-size: 0.97rem;
+    line-height: 1.68;
+    color: #e2e8f0;
+}
+
+.kurs-linkovi {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.link-detalji {
+    background: none;
+    border: none;
+    padding: 0;
+    font-family: inherit;
+    font-size: 0.98rem;
+    font-weight: bold;
+    color: #ffffff;
+    text-decoration: underline;
+    text-decoration-color: #0284c7;
+    text-underline-offset: 4px;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.link-detalji:hover {
+    color: #7dd3fc;
+}
+
+.link-razdjelnik {
+    color: #94a3b8;
+    font-size: 0.92rem;
+}
+
+.link-prijava {
+    font-size: 0.98rem;
+    font-weight: bold;
+    color: #fdba74;
+    text-decoration: underline;
+    text-decoration-color: #f97316;
+    text-underline-offset: 4px;
+    transition: color 0.2s ease;
+}
+
+.link-prijava:hover {
+    color: #ffffff;
+}
+
+.detalji-okvir {
+    display: none;
+    margin-top: 14px;
+    padding: 12px 16px;
+    background-color: rgba(2, 132, 199, 0.2);
+    border-left: 4px solid #f97316;
+    border-radius: 6px;
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: #f1f5f9;
+}
+
+@media (max-width: 820px) {
+    .citat-banner {
+        flex-direction: column;
+    }
+
+    .citat-slika {
+        width: 100%;
+        height: 210px;
+    }
+
+    .citat-slika::after {
+        display: none;
+    }
+
+    .kurs-stavka {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 20px;
+    }
+
+    .kurs-linkovi {
+        justify-content: center;
+    }
+}
