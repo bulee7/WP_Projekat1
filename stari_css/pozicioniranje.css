@@ -1,0 +1,56 @@
+body
+{
+    width: 900px;
+    margin: 0 auto;
+    background-color: #ffffff;
+    border: 1px solid #6d6c6c;
+    font-family: Arial, sans-serif;
+}
+
+header
+{
+    background-color: #ffffff;
+}
+
+.zaglavlje
+{
+    text-align: left;
+    padding: 10px 20px;
+}
+
+.navigacija
+{
+    background-color: #c30f10;
+    text-align: center;
+    padding: 10px 0;
+    display: block !important;
+}
+
+.navigacija a
+{
+    color: #ffffff;
+    font-weight: bold;
+    margin: 0 15px;
+    text-decoration: none;
+    display: inline-block !important;
+}
+
+.navigacija a:hover,
+.navigacija a.selected
+{
+    text-decoration: underline;
+}
+
+article
+{
+    padding: 20px;
+}
+
+footer
+{
+    background-color: #6d6c6c;
+    color: #ffffff;
+    text-align: center;
+    padding: 10px;
+    font-size: 13px;
+}

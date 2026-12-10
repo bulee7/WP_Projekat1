@@ -1,0 +1,182 @@
+*
+{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html
+{
+    background-color: #7f7f7f;
+}
+
+body
+{
+    width: 900px;
+    margin: 0 auto;
+    background-color: #ffffff;
+    border: 1px solid #6d6c6c;
+}
+
+p
+{
+    margin-bottom: 10px;
+}
+
+header
+{
+    background-color: white;
+}
+
+.zaglavlje img
+{
+    margin: 20px 0px 10px 20px;
+}
+
+.navigacija
+{
+    background-color: #c30f10;
+    text-align: center;
+    padding: 10px 0;
+}
+
+.navigacija a
+{
+    display: inline-block !important;
+    color: #ffffff;
+    font-weight: bold;
+    margin: 0 15px;
+    padding: 5px 10px;
+    text-decoration: none;
+    border: none;
+    border-radius: 0;
+    width: auto;
+}
+
+.navigacija a:hover,
+.navigacija a.selected
+{
+    text-decoration: underline;
+    background-image: none;
+}
+
+article
+{
+    padding: 20px;
+    background-color: white;
+    min-height: 500px;
+}
+
+.clanak
+{
+    padding: 15px;
+    margin-bottom: 20px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+}
+
+.istaknuto
+{
+    background-color: #f7dcdc;
+}
+
+.kontakt
+{
+    background-color: #e8e8e8;
+    border: solid 1px #ccc;
+    margin-right: 20px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+}
+
+.kontakt h3
+{
+    color: #6d6c6c;
+    border-bottom: 1px solid #ccc;
+    margin: 5px 0;
+    padding-left: 35px;
+    text-transform: uppercase;
+}
+
+.kontakt p
+{
+    margin: 5px 15px;
+    padding-left: 20px;
+}
+
+.telefon
+{
+    background-image: url('../slike/telefon.png');
+    background-repeat: no-repeat;
+}
+
+.email
+{
+    background-image: url('../slike/email.png');
+    background-repeat: no-repeat;
+}
+
+.radno-vrijeme
+{
+    background-image: url('../slike/radno-vrijeme.png');
+    background-repeat: no-repeat;
+}
+
+.rss
+{
+    font-size: 13px;
+    background-image: url('../slike/rss.png');
+    background-repeat: no-repeat;
+    padding-left: 20px;
+    display: block;
+    margin-left: 5px;
+}
+
+footer
+{
+    background-color: #6d6c6c;
+    color: #ffffff;
+    text-align: center;
+    padding: 10px;
+    font-size: 13px;
+}
+
+.podnozje a
+{
+    padding: 0px 10px;
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.tecaj
+{
+    border: 1px solid #ccc;
+    border-radius: 10px;
+}
+
+.tecaj h3
+{
+    margin: 10px 10px 5px 10px;
+}
+
+.tecaj em
+{
+    padding-left: 10px;
+}
+
+.tecaj p
+{
+    margin: 5px 10px 10px 10px;
+}
+
+article img
+{
+    float: right;
+    width: 280px;
+    margin-left: 20px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    padding: 3px;
+    box-shadow: 3px 3px 2px #ccc;
+}

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="bs">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Kontakt - IPI Kursevi</title>
+        <link rel="icon" href="favicon.ico" type="image/x-icon" />
+        <link rel="stylesheet" type="text/css" href="css/tekst.css">
+        <link rel="stylesheet" type="text/css" href="css/oblikovanje.css">
+        <link rel="stylesheet" type="text/css" href="css/pozicioniranje.css">
+        <link rel="stylesheet" type="text/css" href="css/izgled.css">
+        <style>
+            .kontakt-mreza {
+                display: grid;
+                grid-template-columns: 1fr 1.2fr;
+                gap: 25px;
+                margin-top: 20px;
+                align-items: start;
+            }
+
+            .kontakt,
+            .kontakt-forma-kutija {
+                background-color: #ececec;
+                border: 1px solid #d4d4d4;
+                border-radius: 8px;
+                padding: 20px 24px;
+                box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+                box-sizing: border-box;
+            }
+
+            .kontakt h3,
+            .kontakt-forma-kutija h3 {
+                margin-top: 0;
+                margin-bottom: 14px;
+                padding-bottom: 8px;
+                border-bottom: 1px solid #cccccc;
+                color: #9e1b24;
+                text-transform: uppercase;
+                font-size: 1.05rem;
+                letter-spacing: 0.5px;
+            }
+
+            .kontakt p {
+                margin: 12px 0;
+                line-height: 1.5;
+            }
+
+            .kontakt a {
+                color: #9e1b24;
+                text-decoration: none;
+                font-weight: bold;
+            }
+
+            .kontakt a:hover {
+                text-decoration: underline;
+            }
+
+            .forma-red {
+                margin-bottom: 14px;
+            }
+
+            .forma-red label {
+                display: block;
+                margin-bottom: 5px;
+                font-weight: bold;
+                font-size: 0.92rem;
+                color: #222222;
+            }
+
+            .forma-red input[type="text"],
+            .forma-red input[type="email"],
+            .forma-red select,
+            .forma-red textarea {
+                width: 100%;
+                padding: 9px 11px;
+                border: 1px solid #bdbdbd;
+                border-radius: 5px;
+                background-color: #ffffff;
+                color: #222222;
+                font-family: inherit;
+                font-size: 0.92rem;
+                box-sizing: border-box;
+                transition: border-color 0.2s ease, box-shadow 0.2s ease;
+            }
+
+            .forma-red input[type="text"]:focus,
+            .forma-red input[type="email"]:focus,
+            .forma-red select:focus,
+            .forma-red textarea:focus {
+                outline: none;
+                border-color: #9e1b24;
+                box-shadow: 0 0 0 3px rgba(158, 27, 36, 0.14);
+            }
+
+            .forma-red textarea {
+                min-height: 110px;
+                resize: vertical;
+            }
+
+            .forma-saglasnost {
+                display: flex;
+                align-items: flex-start;
+                gap: 8px;
+                margin-bottom: 16px;
+                font-size: 0.85rem;
+                color: #333333;
+                line-height: 1.4;
+            }
+
+            .forma-saglasnost input[type="checkbox"] {
+                margin-top: 3px;
+                accent-color: #9e1b24;
+                cursor: pointer;
+            }
+
+            .forma-dugmad {
+                display: flex;
+                gap: 10px;
+                flex-wrap: wrap;
+            }
+
+            .btn-posalji {
+                background-color: #9e1b24;
+                color: #ffffff;
+                border: none;
+                padding: 10px 20px;
+                border-radius: 5px;
+                font-weight: bold;
+                font-size: 0.92rem;
+                cursor: pointer;
+                transition: background-color 0.2s ease;
+            }
+
+            .btn-posalji:hover {
+                background-color: #7d131a;
+            }
+
+            .btn-obrisi {
+                background-color: #ffffff;
+                color: #333333;
+                border: 1px solid #b5b5b5;
+                padding: 10px 16px;
+                border-radius: 5px;
+                font-size: 0.92rem;
+                cursor: pointer;
+                transition: background-color 0.2s ease;
+            }
+
+            .btn-obrisi:hover {
+                background-color: #e0e0e0;
+            }
+
+            .poruka-potvrde {
+                display: none;
+                margin-top: 14px;
+                padding: 10px 12px;
+                border-radius: 5px;
+                background-color: #e6f4ea;
+                border: 1px solid #34a853;
+                color: #137333;
+                font-size: 0.9rem;
+                font-weight: bold;
+            }
+
+            @media (max-width: 768px) {
+                .kontakt-mreza {
+                    grid-template-columns: 1fr;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <header>
+            <div class="zaglavlje">
+                <img src="slike/logo-ipi.png" alt="Internacionalna poslovno-informaciona akademija Tuzla" />
+            </div>
+            <nav class="navigacija">
+                <a href="index.html">O KURSEVIMA</a>
+                <a href="popis.html">POPIS KURSEVA</a>
+                <a href="raspored.html">RASPORED KURSEVA</a>
+                <a href="studentfunzone.html">STUDENT FUN ZONE</a>
+                <a href="kontakt.html" class="selected">KONTAKT</a>
+            </nav>
+        </header>
+
+        <article>
+            <h2>Kontakt</h2>
+            <p>Za sva pitanja, prijave i dodatne informacije vezane za kurseve i studij, stojimo vam na raspolaganju.</p>
+
+            <div class="kontakt-mreza">
+                <div class="kontakt">
+                    <h3>Kontakt informacije</h3>
+                    <p class="telefon"><strong>telefon:</strong> +387 35 258 454</p>
+                    <p class="email"><strong>e-mail:</strong> <a href="mailto:info@ipi-akademija.ba">info@ipi-akademija.ba</a></p>
+                    <p class="radno-vrijeme"><strong>radno vrijeme:</strong> radnim danom od 8:00 do 16:00</p>
+                </div>
+
+                <div class="kontakt-forma-kutija">
+                    <h3>Pošaljite upit</h3>
+                    <form id="kontaktForma">
+                        <div class="forma-red">
+                            <label for="imePrezime">Ime i prezime</label>
+                            <input type="text" id="imePrezime" name="imePrezime" placeholder="Unesite vaše ime i prezime" required />
+                        </div>
+
+                        <div class="forma-red">
+                            <label for="email">E-mail adresa</label>
+                            <input type="email" id="email" name="email" placeholder="ime.prezime@primjer.ba" required />
+                        </div>
+
+                        <div class="forma-red">
+                            <label for="tema">Tema upita</label>
+                            <select id="tema" name="tema">
+                                <option value="kursevi">Upit o kursevima</option>
+                                <option value="upis">Prijava i upis</option>
+                                <option value="raspored">Raspored nastave</option>
+                                <option value="ostalo">Ostalo</option>
+                            </select>
+                        </div>
+
+                        <div class="forma-red">
+                            <label for="poruka">Poruka</label>
+                            <textarea id="poruka" name="poruka" placeholder="Napišite vaše pitanje ili poruku..." required></textarea>
+                        </div>
+
+                        <div class="forma-saglasnost">
+                            <input type="checkbox" id="saglasnost" name="saglasnost" required />
+                            <label for="saglasnost">Saglasan/a sam da se poslani podaci koriste isključivo u svrhu odgovora na upit.</label>
+                        </div>
+
+                        <div class="forma-dugmad">
+                            <button type="submit" class="btn-posalji">Pošalji poruku</button>
+                            <button type="reset" class="btn-obrisi" id="obrisiBtn">Obriši polja</button>
+                        </div>
+
+                        <div class="poruka-potvrde" id="porukaPotvrde">
+                            Vaš upit je uspješno pripremljen. Hvala što ste kontaktirali IPI Akademiju!
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </article>
+
+        <footer>
+            <p>&copy; Internacionalna poslovno-informaciona akademija Tuzla</p>
+        </footer>
+
+        <script>
+            const forma = document.getElementById('kontaktForma');
+            const potvrda = document.getElementById('porukaPotvrde');
+            const obrisiBtn = document.getElementById('obrisiBtn');
+
+            forma.addEventListener('submit', function (e) {
+                e.preventDefault();
+                potvrda.style.display = 'block';
+                forma.reset();
+            });
+
+            obrisiBtn.addEventListener('click', function () {
+                potvrda.style.display = 'none';
+            });
+        </script>
+    </body>
+</html>

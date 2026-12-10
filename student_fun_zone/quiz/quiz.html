@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Quiz Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>K V I Z</h1>
+        <p class="intro-text">Dobrodošli u studentski kviz! Testirajte svoje znanje o HTML-u i osnovama weba.</p>
+        <p class="intro-sub">Odaberite tačan odgovor(e) za svako pitanje. Neki mogu imati više tačnih opcija!</p>
+
+        <form id="quizForm">
+            <div class="question-block">
+                <h3>1. Šta je skraćenica HTML?</h3>
+                <label><input type="radio" name="q1" value="a"> HyperText Markup Language</label><br>
+                <label><input type="radio" name="q1" value="b"> HighText Markdown Language</label><br>
+                <label><input type="radio" name="q1" value="c"> HyperText Makeup Language</label>
+            </div>
+
+            <div class="question-block">
+                <h3>2. Koje se oznake koriste za izradu popisa u HTML-u?</h3>
+                <label><input type="checkbox" name="q2_1" value="ul"> &lt;ul&gt;</label><br>
+                <label><input type="checkbox" name="q2_2" value="ol"> &lt;ol&gt;</label><br>
+                <label><input type="checkbox" name="q2_3" value="li"> &lt;li&gt;</label><br>
+                <label><input type="checkbox" name="q2_4" value="br"> &lt;br&gt;</label>
+            </div>
+
+            <div class="question-block">
+                <h3>3. Koja se oznaka koristi za umetanje slike?</h3>
+                <label><input type="radio" name="q3" value="a"> &lt;image&gt;</label><br>
+                <label><input type="radio" name="q3" value="b"> &lt;img&gt;</label><br>
+                <label><input type="radio" name="q3" value="c"> &lt;src&gt;</label>
+            </div>
+
+            <div class="question-block">
+                <h3>4. Koji od sljedećih su valjani HTML atributi?</h3>
+                <label><input type="checkbox" name="q4_1" value="href"> href</label><br>
+                <label><input type="checkbox" name="q4_2" value="src"> src</label><br>
+                <label><input type="checkbox" name="q4_3" value="bold"> bold</label><br>
+                <label><input type="checkbox" name="q4_4" value="alt"> alt</label>
+            </div>
+
+            <div class="question-block">
+                <h3>5. Koji je ispravan način za stvaranje linkova u HTML-u?</h3>
+                <label><input type="radio" name="q5" value="a"> &lt;a url="example.com"&gt;Click&lt;/a&gt;</label><br>
+                <label><input type="radio" name="q5" value="b"> &lt;a href="example.com"&gt;Click&lt;/a&gt;</label><br>
+                <label><input type="radio" name="q5" value="c"> &lt;link&gt;Click&lt;/link&gt;</label>
+            </div>
+
+            <div class="btn-group">
+                <button type="button" class="submit-btn" onclick="checkAnswers()">Provjerite odgovore</button>
+                <button type="button" class="submit-btn reset-btn" onclick="resetQuiz()">Pokušaj ponovo</button>
+            </div>
+        </form>
+
+        <p id="result"></p>
+
+        <footer>
+            <p>Kreirao Kerim Bukvić | Web programiranje</p>
+        </footer>
+    </div>
+
+    <script>
+        function checkAnswers() {
+            let score = 0;
+            const total = 5;
+
+            const q1Selected = document.querySelector('input[name="q1"]:checked');
+            if (q1Selected && q1Selected.value === "a") {
+                score++;
+            }
+
+            const q2Selected = Array.from(document.querySelectorAll('input[name^="q2_"]:checked')).map(el => el.value);
+            const q2Correct = ["ul", "ol", "li"];
+            if (q2Selected.length === q2Correct.length && q2Selected.every(val => q2Correct.includes(val))) {
+                score++;
+            }
+
+            const q3Selected = document.querySelector('input[name="q3"]:checked');
+            if (q3Selected && q3Selected.value === "b") {
+                score++;
+            }
+
+            const q4Selected = Array.from(document.querySelectorAll('input[name^="q4_"]:checked')).map(el => el.value);
+            const q4Correct = ["href", "src", "alt"];
+            if (q4Selected.length === q4Correct.length && q4Selected.every(val => q4Correct.includes(val))) {
+                score++;
+            }
+
+            const q5Selected = document.querySelector('input[name="q5"]:checked');
+            if (q5Selected && q5Selected.value === "b") {
+                score++;
+            }
+
+            document.getElementById("result").textContent = `Osvojili ste ${score} od ${total} poena!`;
+        }
+
+        function resetQuiz() {
+            document.getElementById("quizForm").reset();
+            document.getElementById("result").textContent = "";
+        }
+    </script>
+
+</body>
+</html>
