@@ -8,7 +8,7 @@ document.addEventListener("DOMContentLoaded", function () {
         quiz: {
             naslov: "Student Fun Zone - Kviz",
             putanja: "quiz/quiz.html",
-            podrazumijevanaVisina: 820
+            podrazumijevanaVisina: 960
         },
         whiteboard: {
             naslov: "Student Fun Zone - Whiteboard",
