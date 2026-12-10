@@ -1,18 +1,45 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bs">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kanban ploča</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="kanban_board.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 </head>
 <body>
-    <h1>Kanban ploča</h1>
+    <div class="kb-okvir" id="glavniOkvir">
+        <div class="kb-zaglavlje">
+            <h1>Kanban ploča</h1>
+        </div>
 
-    <div class="buttons">
-        <button type="button" id="addTaskBtn">Dodaj zadatak</button>
-        <button type="button" id="saveBoardBtn">Snimi</button>
-        <button type="button" id="clearBoardBtn">Očisti ploču</button>
+        <div class="buttons">
+            <button type="button" id="addTaskBtn" class="narandzasto-dugme">Dodaj zadatak</button>
+            <button type="button" id="clearBoardBtn" class="narandzasto-dugme">Očisti zadatke</button>
+        </div>
+
+        <div class="board" id="board">
+            <div class="column" data-status="todo">
+                <h2>To Do</h2>
+                <div class="taskList"></div>
+            </div>
+
+            <div class="column" data-status="progress">
+                <h2>In Progress</h2>
+                <div class="taskList"></div>
+            </div>
+
+            <div class="column" data-status="done">
+                <h2>Done</h2>
+                <div class="taskList"></div>
+            </div>
+        </div>
+
+        <div class="donja-traka">
+            <button type="button" id="pngBtn" class="narandzasto-dugme">Snimi kao PNG</button>
+            <button type="button" id="pdfBtn" class="narandzasto-dugme">Sačuvaj kao PDF</button>
+            <button type="button" id="mailBtn" class="narandzasto-dugme">Pošalji mailom</button>
+        </div>
     </div>
 
     <div id="taskModal" class="modal">
@@ -20,44 +47,36 @@
             <h3>Dodaj zadatak</h3>
             <input type="text" id="taskInput" placeholder="Vaš zadatak..." />
             <div class="modal-buttons">
-                <button type="button" id="modalAdd">Dodaj</button>
-                <button type="button" id="modalCancel">Poništi</button>
+                <button type="button" id="modalAdd" class="modal-primarno">Dodaj</button>
+                <button type="button" id="modalCancel" class="modal-sekundarno">Poništi</button>
             </div>
         </div>
     </div>
 
     <div id="clearModal" class="modal">
         <div class="modal-content">
-            <h3>Očisti cijelu ploču?</h3>
+            <h3>Očisti sve zadatke?</h3>
             <p>Ova se radnja ne može poništiti.</p>
             <div class="modal-buttons">
-                <button type="button" id="clearYes">Očisti</button>
-                <button type="button" id="clearNo">Poništi</button>
+                <button type="button" id="clearYes" class="modal-primarno">Očisti</button>
+                <button type="button" id="clearNo" class="modal-sekundarno">Poništi</button>
             </div>
         </div>
     </div>
 
-    <div class="board">
-        <div class="column" data-status="todo">
-            <h2>To Do</h2>
-            <div class="taskList"></div>
-        </div>
-
-        <div class="column" data-status="progress">
-            <h2>In Progress</h2>
-            <div class="taskList"></div>
-        </div>
-
-        <div class="column" data-status="done">
-            <h2>Done</h2>
-            <div class="taskList"></div>
+    <div id="mailModal" class="modal">
+        <div class="modal-content">
+            <h3>Pošalji Kanban ploču mailom</h3>
+            <p>Unesite e-mail adresu primaoca:</p>
+            <input type="email" id="primalacEmail" placeholder="primjer@ipi-akademija.ba" />
+            <p class="modal-greska" id="mailGreska"></p>
+            <div class="modal-buttons">
+                <button type="button" id="posaljiMailBtn" class="modal-primarno">Pošalji</button>
+                <button type="button" id="ponistiMailBtn" class="modal-sekundarno">Poništi</button>
+            </div>
         </div>
     </div>
 
-    <footer>
-        <p>Web programiranje 2025 © Internacionalna poslovno-informaciona akademija Tuzla</p>
-    </footer>
-
-    <script src="javascript.js"></script>
+    <script src="kanban_board.js"></script>
 </body>
 </html>
