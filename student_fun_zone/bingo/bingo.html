@@ -8,12 +8,11 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 </head>
 <body>
-
     <div class="container" id="contentToConvert">
         <h1>BINGO</h1>
         <p class="subtitle">Pronađi nekoga ko...</p>
 
-        <table class="bingo-table">
+        <table class="bingo-table" id="bingoTabela">
             <tr>
                 <td>Putovao je van zemlje.</td>
                 <td>Letio je avionom.</td>
@@ -31,7 +30,7 @@
             <tr>
                 <td>Omiljena boja je narandžasta.</td>
                 <td>Ne voli plažu.</td>
-                <td class="free-space">SLOBODAN PROSTOR</td>
+                <td class="free-space oznaceno">SLOBODAN PROSTOR</td>
                 <td>Dobar je u matematici.</td>
                 <td>Nema kućne ljubimce.</td>
             </tr>
@@ -51,19 +50,131 @@
             </tr>
         </table>
 
-        <p class="rules">Skupi 5 potpisa zaredom - BINGO!</p>
-        <p class="rules-sub">Svaka osoba može staviti inicijale na vaš papir samo dva puta.</p>
+        <p class="rules">Skupi 5 označenih polja zaredom - BINGO!</p>
+        <p class="rules-sub">Klikni na polje da ga označiš kada pronađeš odgovarajuću osobu.</p>
 
-        <button class="pdf-btn" id="pdfDugme" onclick="generatePDF()">Preuzmi kao PDF</button>
+        <div class="dugmad-red" id="dugmadKontrole">
+            <button type="button" class="pdf-btn" id="pdfDugme" onclick="generatePDF()">Preuzmi kao PDF</button>
+            <button type="button" class="reset-btn" id="resetDugme" onclick="resetujBingo()">Poništi izbor</button>
+        </div>
+    </div>
+
+    <div class="bingo-modal-pozadina" id="bingoModal">
+        <div class="bingo-modal-prozor">
+            <h2>Čestitam, postigli ste BINGO!</h2>
+            <p>Uspješno ste spojili 5 polja zaredom na vašoj Bingo kartici.</p>
+            <div class="modal-dugmad">
+                <button type="button" class="pdf-btn" onclick="zatvoriBingoModal()">Nastavi</button>
+                <button type="button" class="reset-btn" onclick="resetujBingo()">Nova igra</button>
+            </div>
+        </div>
     </div>
 
     <script>
+        const tabela = document.getElementById('bingoTabela');
+        const bingoModal = document.getElementById('bingoModal');
+        let postignutiLinije = new Set();
+
+        function provjeriBingo() {
+            const redovi = tabela.rows;
+            const matrica = [];
+
+            for (let r = 0; r < 5; r++) {
+                matrica[r] = [];
+                for (let c = 0; c < 5; c++) {
+                    matrica[r][c] = redovi[r].cells[c].classList.contains('oznaceno');
+                }
+            }
+
+            let noviBingo = false;
+
+            for (let r = 0; r < 5; r++) {
+                if (matrica[r].every(Boolean)) {
+                    const kljuc = 'r-' + r;
+                    if (!postignutiLinije.has(kljuc)) {
+                        postignutiLinije.add(kljuc);
+                        noviBingo = true;
+                    }
+                } else {
+                    postignutiLinije.delete('r-' + r);
+                }
+            }
+
+            for (let c = 0; c < 5; c++) {
+                let pun = true;
+                for (let r = 0; r < 5; r++) {
+                    if (!matrica[r][c]) pun = false;
+                }
+                const kljuc = 'c-' + c;
+                if (pun) {
+                    if (!postignutiLinije.has(kljuc)) {
+                        postignutiLinije.add(kljuc);
+                        noviBingo = true;
+                    }
+                } else {
+                    postignutiLinije.delete(kljuc);
+                }
+            }
+
+            let d1 = true;
+            let d2 = true;
+            for (let i = 0; i < 5; i++) {
+                if (!matrica[i][i]) d1 = false;
+                if (!matrica[i][4 - i]) d2 = false;
+            }
+
+            if (d1) {
+                if (!postignutiLinije.has('d-1')) {
+                    postignutiLinije.add('d-1');
+                    noviBingo = true;
+                }
+            } else {
+                postignutiLinije.delete('d-1');
+            }
+
+            if (d2) {
+                if (!postignutiLinije.has('d-2')) {
+                    postignutiLinije.add('d-2');
+                    noviBingo = true;
+                }
+            } else {
+                postignutiLinije.delete('d-2');
+            }
+
+            if (noviBingo) {
+                bingoModal.classList.add('otvoren');
+            }
+        }
+
+        function zatvoriBingoModal() {
+            bingoModal.classList.remove('otvoren');
+        }
+
+        function resetujBingo() {
+            const celije = tabela.querySelectorAll('td');
+            celije.forEach(function (td) {
+                if (!td.classList.contains('free-space')) {
+                    td.classList.remove('oznaceno');
+                }
+            });
+            postignutiLinije.clear();
+            zatvoriBingoModal();
+        }
+
+        tabela.querySelectorAll('td').forEach(function (td) {
+            if (td.classList.contains('free-space')) return;
+            td.addEventListener('click', function () {
+                td.classList.toggle('oznaceno');
+                provjeriBingo();
+            });
+        });
+
         function generatePDF() {
             const element = document.getElementById('contentToConvert');
-            const dugme = document.getElementById('pdfDugme');
+            const kontrole = document.getElementById('dugmadKontrole');
             const staraSirina = element.style.maxWidth;
 
-            dugme.style.display = 'none';
+            kontrole.style.display = 'none';
             element.style.maxWidth = '680px';
 
             const options = {
@@ -76,10 +187,9 @@
 
             html2pdf().set(options).from(element).save().then(function () {
                 element.style.maxWidth = staraSirina;
-                dugme.style.display = 'inline-block';
+                kontrole.style.display = 'flex';
             });
         }
     </script>
-
 </body>
 </html>

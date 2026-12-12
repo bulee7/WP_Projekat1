@@ -1,91 +1,184 @@
+* {
+    box-sizing: border-box;
+}
+
+html,
 body {
-    font-family: Arial, Helvetica, sans-serif;
-    background-color: #ffffff;
-    color: #0b2545;
     margin: 0;
-    padding: 10px 20px 24px 20px;
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
-    overflow: hidden;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #0b2545;
+    color: #ffffff;
 }
 
 .container {
-    text-align: center;
-    background: #ffffff;
-    padding: 10px 20px 20px 20px;
-    max-width: 950px;
     width: 100%;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 26px 28px 32px 28px;
+    background-color: #0b2545;
+    border-top: 4px solid #f97316;
+    text-align: center;
 }
 
 h1 {
-    color: #0b2545;
-    font-size: 2.4rem;
-    letter-spacing: 6px;
-    margin: 0 0 16px 0;
+    margin: 0 0 6px 0;
+    font-size: 2.2rem;
+    letter-spacing: 5px;
+    color: #ffffff;
 }
 
 .subtitle {
-    text-align: center;
-    font-size: 1.1rem;
+    margin: 0 0 20px 0;
+    font-size: 1.05rem;
     font-weight: bold;
-    color: #0284c7;
-    margin-bottom: 14px;
+    color: #38bdf8;
 }
 
 .bingo-table {
     width: 100%;
     border-collapse: collapse;
-    margin: 10px 0 20px 0;
+    margin: 0 auto 20px auto;
+    table-layout: fixed;
+    background-color: #132e54;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
 }
 
 .bingo-table td {
-    border: 2px solid #0b2545;
-    padding: 15px 10px;
+    border: 2px solid #38bdf8;
+    height: 98px;
+    padding: 10px 8px;
     text-align: center;
-    width: 20%;
-    height: 82px;
     vertical-align: middle;
     font-size: 0.92rem;
-    color: #1e293b;
-    background-color: #ffffff;
+    line-height: 1.35;
+    color: #ffffff;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.2s ease, transform 0.1s ease;
 }
 
-.free-space {
+.bingo-table td:hover {
+    background-color: #1e3a8a;
+}
+
+.bingo-table td.oznaceno {
+    background-color: #f97316;
+    color: #ffffff;
+    font-weight: bold;
+    border-color: #fed7aa;
+}
+
+.bingo-table td.free-space {
+    background-color: #0284c7;
+    color: #ffffff;
     font-weight: bold;
     letter-spacing: 1px;
-    background-color: #e0f2fe !important;
-    color: #0b2545 !important;
+    cursor: default;
 }
 
 .rules {
-    text-align: center;
-    font-size: 1.05rem;
+    margin: 0 0 6px 0;
+    font-size: 1rem;
     font-weight: bold;
-    color: #0b2545;
-    margin: 12px 0 6px 0;
+    color: #fed7aa;
 }
 
 .rules-sub {
-    text-align: center;
-    font-size: 0.98rem;
-    color: #334155;
-    margin: 0 0 24px 0;
+    margin: 0 0 20px 0;
+    font-size: 0.9rem;
+    color: #cbd5e1;
+}
+
+.dugmad-red {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.pdf-btn,
+.reset-btn {
+    border: none;
+    border-radius: 5px;
+    padding: 12px 24px;
+    font-size: 0.95rem;
+    font-weight: bold;
+    color: #ffffff;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
 }
 
 .pdf-btn {
     background-color: #f97316;
-    color: #ffffff;
-    border: none;
-    padding: 12px 26px;
-    font-size: 1rem;
-    border-radius: 5px;
-    cursor: pointer;
-    font-weight: bold;
-    display: inline-block;
-    transition: background-color 0.2s ease;
 }
 
 .pdf-btn:hover {
     background-color: #ea580c;
+}
+
+.reset-btn {
+    background-color: #0284c7;
+}
+
+.reset-btn:hover {
+    background-color: #0369a1;
+}
+
+.bingo-modal-pozadina {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(6, 21, 41, 0.78);
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+}
+
+.bingo-modal-pozadina.otvoren {
+    display: flex;
+}
+
+.bingo-modal-prozor {
+    background-color: #0b2545;
+    border: 2px solid #38bdf8;
+    border-top: 5px solid #f97316;
+    border-radius: 8px;
+    padding: 28px 26px;
+    width: 90%;
+    max-width: 420px;
+    text-align: center;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+}
+
+.bingo-modal-prozor h2 {
+    margin: 0 0 10px 0;
+    font-size: 1.45rem;
+    color: #f97316;
+}
+
+.bingo-modal-prozor p {
+    margin: 0 0 22px 0;
+    font-size: 0.95rem;
+    color: #e2e8f0;
+    line-height: 1.5;
+}
+
+.modal-dugmad {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+@media (max-width: 680px) {
+    .container {
+        padding: 18px 12px 24px 12px;
+    }
+
+    .bingo-table td {
+        height: 82px;
+        font-size: 0.78rem;
+        padding: 6px 4px;
+    }
 }
