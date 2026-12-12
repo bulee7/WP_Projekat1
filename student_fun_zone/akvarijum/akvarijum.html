@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Akvarijum - Student Fun Zone</title>
+    <link rel="stylesheet" type="text/css" href="akvarijum.css" />
+</head>
+<body>
+    <div class="akvarijum-aplikacija">
+        <div class="gornja-traka">
+            <div class="kontrola-stavka">
+                <select id="izborRibe" class="narandzasti-element" aria-label="Izaberi ribu">
+                    <option value="">Izaberi ribu</option>
+                    <option value="zlatna_ribica">Zlatna ribica (Površina)</option>
+                    <option value="flying_fish">Leteća riba (Površina)</option>
+                    <option value="jellyfish">Meduza (Površina)</option>
+                    <option value="salmon">Losos (Sredina)</option>
+                    <option value="yellowfin_tuna">Žutoperajna tuna (Sredina)</option>
+                    <option value="sailfish">Sabljarka (Sredina)</option>
+                    <option value="blowfish">Riba napuhača (Sredina)</option>
+                    <option value="turtle">Morska kornjača (Sredina)</option>
+                    <option value="shark">Ajkula (Dno)</option>
+                    <option value="sea_snake">Morska zmija (Dno)</option>
+                </select>
+            </div>
+
+            <div class="kontrola-stavka">
+                <select id="izborUkrasa" class="narandzasti-element" aria-label="Izaberi ukras">
+                    <option value="">Izaberi ukras</option>
+                    <option value="coral">Koralj</option>
+                    <option value="sea_shell">Morska školjka</option>
+                    <option value="seagrass_underwater_plants_rocks">Morska trava i kamenje</option>
+                </select>
+            </div>
+
+            <div class="kontrola-stavka">
+                <div class="progress-zaglavlje">
+                    <span>Hrana</span>
+                    <span id="tekstHrana">100%</span>
+                </div>
+                <div class="progress-okvir">
+                    <div id="barHrana" class="progress-punjenje" style="width: 100%;"></div>
+                </div>
+                <button type="button" id="btnNahrani" class="narandzasti-element">Nahrani ribe</button>
+            </div>
+
+            <div class="kontrola-stavka">
+                <div class="progress-zaglavlje">
+                    <span>Zrak</span>
+                    <span id="tekstFilter">100%</span>
+                </div>
+                <div class="progress-okvir">
+                    <div id="barFilter" class="progress-punjenje" style="width: 100%;"></div>
+                </div>
+                <button type="button" id="btnFilter" class="narandzasti-element">Filter zraka</button>
+            </div>
+
+            <div class="kontrola-stavka">
+                <button type="button" id="btnIsprazni" class="narandzasti-element">Isprazni akvarij</button>
+            </div>
+        </div>
+
+        <div class="akvarijum-okvir">
+            <div id="akvarijum" class="akvarijum-staklo voda-svijetloplava">
+                <div id="zoneSloj" class="zone-sloj">
+                    <div class="zona-pojas zona-povrsina"><span>POVRŠINA</span></div>
+                    <div class="zona-pojas zona-sredina"><span>SREDINA</span></div>
+                    <div class="zona-pojas zona-dno"><span>DNO</span></div>
+                </div>
+                <div id="zamucenjeSloj" class="zamucenje-sloj"></div>
+                <div id="mjehuriciSloj" class="mjehurici-sloj"></div>
+                <div id="hranaSloj" class="hrana-sloj"></div>
+                <div id="elementiSloj" class="elementi-sloj"></div>
+                <div class="pijesak-dno"></div>
+            </div>
+        </div>
+
+        <div class="donja-traka">
+            <select id="bojaVode" class="narandzasti-element" aria-label="Promijeni boju akvarija">
+                <option value="voda-svijetloplava">Svijetloplava</option>
+                <option value="voda-tamnoplava">Tamnoplava</option>
+                <option value="voda-zelena">Smaragdna zelena</option>
+                <option value="voda-zuckasta">Žuta</option>
+                <option value="voda-nocna">Mračna</option>
+            </select>
+            <button type="button" id="btnZone" class="narandzasti-element">Zone akvarijuma</button>
+            <button type="button" id="btnPng" class="narandzasti-element">Sačuvaj kao PNG</button>
+            <button type="button" id="btnPdf" class="narandzasti-element">Snimi kao PDF</button>
+            <button type="button" id="btnMail" class="narandzasti-element">Pošalji mailom</button>
+            <button type="button" id="btnBaza" class="narandzasti-element">Sačuvaj u bazu</button>
+            <button type="button" id="btnUcitajBazu" class="narandzasti-element">Učitaj iz baze</button>
+        </div>
+    </div>
+
+    <div id="popupPoruka" class="popup-obavijest">
+        <span id="popupTekst"></span>
+        <button type="button" id="popupZatvori" class="popup-zatvori">&times;</button>
+    </div>
+
+    <div id="mailModal" class="modal-pozadina">
+        <div class="modal-prozor">
+            <h3>Pošalji akvarijum mailom</h3>
+            <p>Unesite e-mail adresu primaoca kojem želite poslati pregled vašeg akvarijuma:</p>
+            <input type="email" id="emailPrimalac" placeholder="primjer@ipi-akademija.ba" />
+            <div class="modal-dugmad">
+                <button type="button" id="btnPotvrdiMail" class="narandzasti-element">Pošalji</button>
+                <button type="button" id="btnPonistiMail" class="narandzasti-element">Poništi</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+    <script src="slike_podaci.js"></script>
+    <script src="akvarijum.js"></script>
+</body>
+</html>

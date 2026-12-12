@@ -27,8 +27,8 @@ document.addEventListener("DOMContentLoaded", function () {
         },
         akvarijum: {
             naslov: "Student Fun Zone - Akvarijum",
-            putanja: "",
-            podrazumijevanaVisina: 720
+            putanja: "akvarijum/akvarijum.html",
+            podrazumijevanaVisina: 860
         }
     };
 
