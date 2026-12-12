@@ -97,9 +97,11 @@ body {
 
 .kontakt-mreze {
     display: flex;
+    justify-content: center;
     align-items: center;
     gap: 12px;
     padding-top: 6px;
+    width: 100%;
 }
 
 .kontakt-mreze a {

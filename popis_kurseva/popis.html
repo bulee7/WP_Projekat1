@@ -33,115 +33,87 @@
         </nav>
     </header>
 
-    <main class="hub-glavno">
-        <section class="hub-uvod">
+    <main class="popis-glavno">
+        <section class="popis-uvod">
             <h1>Popis kurseva IPI Akademije</h1>
             <p>
-                IPI akademija nudi širok spektar stručnih kurseva iz oblasti informacijsko-komunikacijskih tehnologija prilagođenih različitim nivoima znanja. Istražite mapu naših edukativnih programa u nastavku — kliknite na bilo koji čvor ili granu dijagrama da istaknete njegov nastavni fokus.
+                Internacionalna poslovno-informaciona akademija Tuzla organizuje stručne kurseve i praktične radionice iz oblasti informacionih tehnologija i uredskog poslovanja, prilagođene studentima i polaznicima koji žele steći primjenjiva znanja za rad u savremenom poslovnom i akademskom okruženju.
             </p>
         </section>
 
-        <section class="radial-dijagram" id="radialDijagram">
-            <svg class="dijagram-veze" viewBox="0 0 1100 660" preserveAspectRatio="none" aria-hidden="true">
-                <path id="linija-1" class="veza-putanja" d="M 550 330 L 455 215 L 398 215" />
-                <path id="linija-2" class="veza-putanja" d="M 550 330 L 645 215 L 702 215" />
-                <path id="linija-3" class="veza-putanja" d="M 550 330 L 455 445 L 398 445" />
-                <path id="linija-4" class="veza-putanja" d="M 550 330 L 645 445 L 702 445" />
-                <circle id="tacka-1" class="veza-tacka" cx="398" cy="215" r="5" />
-                <circle id="tacka-2" class="veza-tacka" cx="702" cy="215" r="5" />
-                <circle id="tacka-3" class="veza-tacka" cx="398" cy="445" r="5" />
-                <circle id="tacka-4" class="veza-tacka" cx="702" cy="445" r="5" />
-            </svg>
-
-            <div class="hub-mreza">
-                <article class="hub-grana grana-gore-lijevo" data-kurs="1" tabindex="0">
-                    <div class="grana-zaglavlje">
-                        <span class="grana-oznaka">01 • Osnovni nivo</span>
-                        <span class="grana-trajanje">4 sedmice</span>
-                    </div>
-                    <h2>Osnove računarstva i Interneta</h2>
-                    <p>
-                        Sigurno snalaženje u digitalnom okruženju, organizacija dokumenata, rad u uredskim alatima i poslovna e-komunikacija.
-                    </p>
-                    <div class="grana-teme">
-                        <span>Windows OS</span>
-                        <span>Uredski alati</span>
-                        <span>Internet servisi</span>
-                    </div>
-                    <a href="../raspored_kurseva/raspored.html" class="grana-link">Termini kursa &rarr;</a>
-                </article>
-
-                <article class="hub-grana grana-gore-desno" data-kurs="2" tabindex="0">
-                    <div class="grana-zaglavlje">
-                        <span class="grana-oznaka">02 • Tehnički nivo</span>
-                        <span class="grana-trajanje">5 sedmica</span>
-                    </div>
-                    <h2>Linux osnove i administracija</h2>
-                    <p>
-                        Rad u Linux komandnoj liniji, struktura datotečnog sistema, korisničke dozvole, Bash skripte i mrežni servisi.
-                    </p>
-                    <div class="grana-teme">
-                        <span>Linux Terminal</span>
-                        <span>Dozvole pristupa</span>
-                        <span>Bash skripte</span>
-                    </div>
-                    <a href="../raspored_kurseva/raspored.html" class="grana-link">Termini kursa &rarr;</a>
-                </article>
-
-                <div class="hub-centar-zona">
-                    <button type="button" class="cvor-dugme cvor-1" data-kurs="1" aria-label="Kurs 01">01</button>
-                    <button type="button" class="cvor-dugme cvor-2" data-kurs="2" aria-label="Kurs 02">02</button>
-
-                    <div class="centralni-krug" id="centralniKrug">
-                        <span class="centar-nadnaslov">IPI AKADEMIJA</span>
-                        <strong id="centarNaslov">IT PROGRAMI</strong>
-                        <span class="centar-podnaslov" id="centarOpis">Odaberi granu za fokus</span>
-                    </div>
-
-                    <button type="button" class="cvor-dugme cvor-3" data-kurs="3" aria-label="Kurs 03">03</button>
-                    <button type="button" class="cvor-dugme cvor-4" data-kurs="4" aria-label="Kurs 04">04</button>
+        <section class="kursevi-lista">
+            <article class="kurs-stavka">
+                <span class="kurs-trajanje">TEHNIČKI NIVO • TRAJANJE: 4 X 4 ŠKOLSKA ČASA</span>
+                <div class="kurs-naslov-grupa">
+                    <span class="kurs-broj">01</span>
+                    <h2>ECDL M5: Upotreba baza podataka (Access)</h2>
                 </div>
+                <p>
+                    Polaznici kroz praktične zadatke savladavaju logiku relacionih baza podataka, kreiranje primarnih ključeva, povezivanje tabela i izradu složenih upita za filtriranje informacija. Poseban fokus stavljen je na izradu preglednih obrazaca za unos i profesionalnih izvještaja spremnih za poslovnu upotrebu.
+                </p>
+                <ul class="kurs-teme">
+                    <li>Projektovanje tabela, definisanje polja i primarnih ključeva</li>
+                    <li>Povezivanje tabela (relacije) i izrada upita za pretragu podataka</li>
+                    <li>Kreiranje obrazaca za unos i profesionalnih izvještaja u MS Accessu</li>
+                </ul>
+                <a href="../raspored_kurseva/raspored.html" class="kurs-link">Pogledaj termine u rasporedu &rarr;</a>
+            </article>
 
-                <article class="hub-grana grana-dolje-lijevo" data-kurs="3" tabindex="0">
-                    <div class="grana-zaglavlje">
-                        <span class="grana-oznaka">03 • Specijalistički</span>
-                        <span class="grana-trajanje">4 sedmice</span>
-                    </div>
-                    <h2>Informatička sigurnost</h2>
-                    <p>
-                        Zaštita informacionih sistema od cyber prijetnji, enkripcija podataka, dvofaktorska zaštita i backup strategije.
-                    </p>
-                    <div class="grana-teme">
-                        <span>Zaštita podataka</span>
-                        <span>Enkripcija i 2FA</span>
-                        <span>Mrežna sigurnost</span>
-                    </div>
-                    <a href="../raspored_kurseva/raspored.html" class="grana-link">Termini kursa &rarr;</a>
-                </article>
+            <article class="kurs-stavka">
+                <span class="kurs-trajanje">AKADEMSKA RADIONICA • TRAJANJE: 1 X 5 ŠKOLSKIH ČASOVA</span>
+                <div class="kurs-naslov-grupa">
+                    <span class="kurs-broj">02</span>
+                    <h2>Wordionica: Kako oblikovati seminarski i završni rad</h2>
+                </div>
+                <p>
+                    Intenzivna praktična radionica namijenjena studentima i svima koji pišu stručne dokumente. Naučit ćete kako pravilno koristiti stilove naslova, odvojiti numeraciju uvodnih stranica od glavnog dijela teksta, automatski generisati popis slika i tabela te uredno navoditi izvore bez ručnog prepravljanja.
+                </p>
+                <ul class="kurs-teme">
+                    <li>Pravilna primjena stilova naslova i automatsko generisanje sadržaja</li>
+                    <li>Odvajanje sekcija dokumenta i numeracija stranica prema akademskim standardima</li>
+                    <li>Automatski popis slika i tabela te pravilno citiranje literature</li>
+                </ul>
+                <a href="../raspored_kurseva/raspored.html" class="kurs-link">Pogledaj termine u rasporedu &rarr;</a>
+            </article>
 
-                <article class="hub-grana grana-dolje-desno" data-kurs="4" tabindex="0">
-                    <div class="grana-zaglavlje">
-                        <span class="grana-oznaka">04 • Napredni nivo</span>
-                        <span class="grana-trajanje">6 sedmica</span>
-                    </div>
-                    <h2>Web tehnologije i izrada web sjedišta</h2>
-                    <p>
-                        Kompletan razvoj modernih, responzivnih i interaktivnih web stranica od semantičke strukture do objave.
-                    </p>
-                    <div class="grana-teme">
-                        <span>HTML5</span>
-                        <span>CSS3 Grid &amp; Flexbox</span>
-                        <span>JavaScript</span>
-                    </div>
-                    <a href="../raspored_kurseva/raspored.html" class="grana-link">Termini kursa &rarr;</a>
-                </article>
-            </div>
+            <article class="kurs-stavka">
+                <span class="kurs-trajanje">NAPREDNI NIVO (VIKEND KURS) • TRAJANJE: 2 X 8 ŠKOLSKIH ČASOVA</span>
+                <div class="kurs-naslov-grupa">
+                    <span class="kurs-broj">03</span>
+                    <h2>ECDL AM4: Proračunske tablice – napredni Excel</h2>
+                </div>
+                <p>
+                    Program je kreiran za polaznike koji već poznaju osnove Excela i žele ovladati naprednim alatima za poslovnu analitiku. Obrađuju se ugniježđene logičke i pretraživačke funkcije (VLOOKUP, INDEX/MATCH, IF), dinamičke Pivot tabele, uslovno oblikovanje i zaštita radnih listova.
+                </p>
+                <ul class="kurs-teme">
+                    <li>Ugniježđene logičke i pretraživačke funkcije (VLOOKUP, INDEX/MATCH, IF)</li>
+                    <li>Analiza podataka pomoću dinamičkih Pivot tabela i grafikona</li>
+                    <li>Uslovno oblikovanje, provjera valjanosti podataka i zaštita radnih listova</li>
+                </ul>
+                <a href="../raspored_kurseva/raspored.html" class="kurs-link">Pogledaj termine u rasporedu &rarr;</a>
+            </article>
+
+            <article class="kurs-stavka">
+                <span class="kurs-trajanje">POSLOVNI NIVO (VIKEND KURS) • TRAJANJE: 2 X 6 ŠKOLSKIH ČASOVA</span>
+                <div class="kurs-naslov-grupa">
+                    <span class="kurs-broj">04</span>
+                    <h2>ECDL M6: Poslovne prezentacije (PowerPoint)</h2>
+                </div>
+                <p>
+                    Naučite kako kompleksne ideje i podatke pretvoriti u jasne, uvjerljive i vizuelno dosljedne prezentacije. Polaznici uče rad sa Slide Master predlošcima, integraciju grafikona i multimedije, umjerenu primjenu animacija te pripremu prezentacije za odbranu radova ili poslovne sastanke.
+                </p>
+                <ul class="kurs-teme">
+                    <li>Vizuelno oblikovanje slajdova, infografika i Slide Master predložaka</li>
+                    <li>Integracija tabela, grafikona i multimedijalnih elemenata</li>
+                    <li>Umjerena primjena animacija i priprema prezentacije za javni nastup</li>
+                </ul>
+                <a href="../raspored_kurseva/raspored.html" class="kurs-link">Pogledaj termine u rasporedu &rarr;</a>
+            </article>
         </section>
 
-        <section class="hub-dno-traka">
-            <span>Niste sigurni odakle početi?</span>
-            <a href="../kontakt/kontakt.html">Zatražite savjetovanje pri odabiru kursa &rarr;</a>
-        </section>
+        <div class="popis-napomena">
+            <a href="../kontakt/kontakt.html">Niste sigurni koji program odabrati? Kontaktirajte studentsku službu za savjetovanje &rarr;</a>
+        </div>
     </main>
 
     <footer>
@@ -149,81 +121,5 @@
     </footer>
 
     <script src="../ipia/meni.js"></script>
-    <script>
-        const podaciKurseva = {
-            "1": { naslov: "OSNOVNI NIVO", opis: "4 sedmice • Temeljna znanja" },
-            "2": { naslov: "TEHNIČKI NIVO", opis: "5 sedmica • Linux sistemi" },
-            "3": { naslov: "SPECIJALISTIČKI", opis: "4 sedmice • Cyber zaštita" },
-            "4": { naslov: "NAPREDNI NIVO", opis: "6 sedmica • Web razvoj" }
-        };
-
-        const grane = document.querySelectorAll(".hub-grana");
-        const cvorovi = document.querySelectorAll(".cvor-dugme");
-        const linije = document.querySelectorAll(".veza-putanja");
-        const tacke = document.querySelectorAll(".veza-tacka");
-        const centarNaslov = document.getElementById("centarNaslov");
-        const centarOpis = document.getElementById("centarOpis");
-
-        function aktivirajKurs(broj) {
-            grane.forEach(function (g) {
-                g.classList.toggle("aktivna-grana", g.getAttribute("data-kurs") === broj);
-            });
-            cvorovi.forEach(function (c) {
-                c.classList.toggle("aktivan-cvor", c.getAttribute("data-kurs") === broj);
-            });
-            linije.forEach(function (l) {
-                l.classList.toggle("aktivna-linija", l.id === "linija-" + broj);
-            });
-            tacke.forEach(function (t) {
-                t.classList.toggle("aktivna-tacka", t.id === "tacka-" + broj);
-            });
-            if (podaciKurseva[broj]) {
-                centarNaslov.textContent = podaciKurseva[broj].naslov;
-                centarOpis.textContent = podaciKurseva[broj].opis;
-            }
-        }
-
-        function resetujFokus() {
-            grane.forEach(function (g) {
-                g.classList.remove("aktivna-grana");
-            });
-            cvorovi.forEach(function (c) {
-                c.classList.remove("aktivan-cvor");
-            });
-            linije.forEach(function (l) {
-                l.classList.remove("aktivna-linija");
-            });
-            tacke.forEach(function (t) {
-                t.classList.remove("aktivna-tacka");
-            });
-            centarNaslov.textContent = "IT PROGRAMI";
-            centarOpis.textContent = "Odaberi granu za fokus";
-        }
-
-        grane.forEach(function (grana) {
-            const broj = grana.getAttribute("data-kurs");
-            grana.addEventListener("mouseenter", function () {
-                aktivirajKurs(broj);
-            });
-            grana.addEventListener("focus", function () {
-                aktivirajKurs(broj);
-            });
-            grana.addEventListener("click", function () {
-                aktivirajKurs(broj);
-            });
-        });
-
-        cvorovi.forEach(function (cvor) {
-            const broj = cvor.getAttribute("data-kurs");
-            cvor.addEventListener("mouseenter", function () {
-                aktivirajKurs(broj);
-            });
-            cvor.addEventListener("click", function () {
-                aktivirajKurs(broj);
-            });
-        });
-
-        document.getElementById("centralniKrug").addEventListener("click", resetujFokus);
-    </script>
 </body>
 </html>
