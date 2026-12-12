@@ -33,35 +33,84 @@
         </nav>
     </header>
 
+    <section class="kontakt-baner">
+        <h1>KONTAKTIRAJTE NAS</h1>
+    </section>
+
     <main class="kontakt-glavno">
-        <section class="zendesk-sekcija">
-            <div class="forma-kolona">
-                <span class="nadnaslov">KONTAKTIRAJTE NAS</span>
-                <h1>Pošaljite nam upit</h1>
+        <div class="kontakt-okvir">
+            <aside class="info-kolona">
+                <div class="info-stavka">
+                    <div class="info-krug">&#9906;</div>
+                    <div class="info-tekst">
+                        <h3>SJEDIŠTE AKADEMIJE</h3>
+                        <p>Kulina bana br. 2 (Skver), 75000 Tuzla, BiH</p>
+                    </div>
+                </div>
+
+                <div class="info-stavka">
+                    <div class="info-krug">&#9742;</div>
+                    <div class="info-tekst">
+                        <h3>KONTAKT TELEFON</h3>
+                        <p><a href="tel:+38735258454">+387 35 258 454</a></p>
+                    </div>
+                </div>
+
+                <div class="info-stavka">
+                    <div class="info-krug">&#9993;</div>
+                    <div class="info-tekst">
+                        <h3>E-MAIL</h3>
+                        <p><a href="mailto:info@ipi-akademija.ba">info@ipi-akademija.ba</a></p>
+                        <p><a href="mailto:studentska@ipi-akademija.ba">studentska@ipi-akademija.ba</a></p>
+                    </div>
+                </div>
+
+                <div class="info-stavka">
+                    <div class="info-krug">&#9200;</div>
+                    <div class="info-tekst">
+                        <h3>RADNO VRIJEME</h3>
+                        <p>08:00 – 21:00 h (ponedjeljak – petak)</p>
+                    </div>
+                </div>
+
+                <div class="kontakt-mreze">
+                    <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                        <img src="../facebook.png" alt="Facebook" />
+                    </a>
+                    <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                        <img src="../instagram.png" alt="Instagram" />
+                    </a>
+                    <a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+                        <img src="../youtube.webp" alt="YouTube" />
+                    </a>
+                    <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                        <img src="../linkedin.webp" alt="LinkedIn" />
+                    </a>
+                </div>
+            </aside>
+
+            <section class="forma-kolona">
+                <h2>KONTAKTIRAJTE NAS</h2>
                 <p class="uvodni-opis">
-                    Pomoći ćemo vam oko svih informacija vezanih za kurseve, upis i organizaciju nastave. Popunite formu ispod i naš tim će vam odgovoriti u najkraćem roku.
+                    Ukoliko imate pitanja vezana za kurseve, upis ili organizaciju nastave, molimo da nam se javite putem naše kontakt forme. Odgovorit ćemo Vam u najkraćem roku.
                 </p>
 
                 <form id="kontaktForma">
                     <div class="dva-polja">
                         <div class="forma-grupa">
-                            <label for="ime">Ime</label>
-                            <input type="text" id="ime" name="ime" placeholder="Unesite ime" required />
+                            <input type="text" id="ime" name="ime" placeholder="Ime" required />
                         </div>
 
                         <div class="forma-grupa">
-                            <label for="prezime">Prezime</label>
-                            <input type="text" id="prezime" name="prezime" placeholder="Unesite prezime" required />
+                            <input type="text" id="prezime" name="prezime" placeholder="Prezime" required />
                         </div>
                     </div>
 
                     <div class="forma-grupa">
-                        <label for="email">E-mail adresa</label>
-                        <input type="email" id="email" name="email" placeholder="ime.prezime@primjer.ba" required />
+                        <input type="email" id="email" name="email" placeholder="E-mail adresa" required />
                     </div>
 
                     <div class="forma-grupa">
-                        <label for="tema">Oblast upita</label>
                         <select id="tema" name="tema">
                             <option value="Upit o kursevima">Upit o kursevima</option>
                             <option value="Prijava i upis">Prijava i upis (Studentska služba)</option>
@@ -72,8 +121,7 @@
                     </div>
 
                     <div class="forma-grupa">
-                        <label for="poruka">Poruka</label>
-                        <textarea id="poruka" name="poruka" placeholder="Napišite vaše pitanje ili poruku..." required></textarea>
+                        <textarea id="poruka" name="poruka" placeholder="Poruka..." required></textarea>
                     </div>
 
                     <div class="saglasnost-red">
@@ -84,76 +132,16 @@
                     </div>
 
                     <div class="dugmad-red">
-                        <button type="submit" class="btn-posalji">Pošalji poruku</button>
-                        <button type="reset" class="btn-obrisi" id="obrisiBtn">Obriši polja</button>
+                        <button type="submit" class="btn-posalji">POŠALJI</button>
+                        <button type="reset" class="btn-obrisi" id="obrisiBtn">OBRIŠI POLJA</button>
                     </div>
 
                     <div class="poruka-potvrde" id="porukaPotvrde">
                         Otvara se vaš e-mail klijent sa pripremljenom porukom za IPI Akademiju.
                     </div>
                 </form>
-            </div>
-
-            <aside class="info-kolona">
-                <div class="info-uvod">
-                    <span class="info-oznaka">DIREKTNI KONTAKTI</span>
-                    <h2>Tu smo za sva vaša pitanja</h2>
-                    <p>Obratite se direktno studentskoj službi, biblioteci ili sekretarijatu Akademije.</p>
-                </div>
-
-                <div class="info-blok">
-                    <div class="info-ikona">&#9993;</div>
-                    <div>
-                        <h3>Studentska služba i upis</h3>
-                        <p>Prijave na kurseve, dokumentacija i raspored predavanja.</p>
-                        <div class="mail-linkovi">
-                            <a href="mailto:studentska@ipi-akademija.ba" class="strelica-link">studentska@ipi-akademija.ba &rarr;</a>
-                            <a href="mailto:info@ipi-akademija.ba" class="strelica-link">info@ipi-akademija.ba &rarr;</a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="info-blok">
-                    <div class="info-ikona">&#9742;</div>
-                    <div>
-                        <h3>Razgovarajte s nama</h3>
-                        <p><a href="tel:+38735258454" class="telefon-link">+387 35 258 454</a></p>
-                        <span class="radno-vrijeme-bedz">Radnim danom: 08:00 – 21:00 h</span>
-                    </div>
-                </div>
-
-                <div class="info-blok">
-                    <div class="info-ikona">&#9873;</div>
-                    <div>
-                        <h3>Sjedište Akademije</h3>
-                        <p>
-                            Internacionalna poslovno-informaciona akademija Tuzla<br />
-                            Kulina bana br. 2 (Skver), 75000 Tuzla, BiH
-                        </p>
-                    </div>
-                </div>
-            </aside>
-        </section>
-
-        <section class="mapa-sekcija">
-            <div class="mapa-zaglavlje">
-                <div>
-                    <h2>Pronađite nas na mapi</h2>
-                    <p>Kulina bana br. 2 (Skver), 75000 Tuzla</p>
-                </div>
-                <a href="https://maps.google.com/?q=Internacionalna+poslovno-informaciona+akademija+Tuzla" target="_blank" rel="noopener noreferrer" class="mapa-dugme">
-                    Otvori u Google Mapama &rarr;
-                </a>
-            </div>
-            <div class="google-mapa-okvir">
-                <iframe
-                    title="Google mapa - Internacionalna poslovno-informaciona akademija Tuzla"
-                    src="https://maps.google.com/maps?q=Internacionalna%20poslovno-informaciona%20akademija%20Tuzla%2C%20Kulina%20bana%202%2C%20Tuzla&t=&z=16&ie=UTF8&iwloc=&output=embed"
-                    loading="lazy"
-                    referrerpolicy="no-referrer-when-downgrade">
-                </iframe>
-            </div>
-        </section>
+            </section>
+        </div>
     </main>
 
     <footer>
