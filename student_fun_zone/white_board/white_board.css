@@ -44,7 +44,7 @@ h1 {
     flex-wrap: wrap;
     align-items: center;
     justify-content: center;
-    gap: 18px;
+    gap: 14px;
 }
 
 .alat-grupa {
@@ -105,12 +105,19 @@ input[type="range"] {
     text-align: right;
 }
 
+.toolbar-ocisti {
+    width: auto;
+    padding: 10px 18px;
+}
+
 .radni-dio {
-    padding: 26px 24px 36px 24px;
+    padding: 20px 24px 26px 24px;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 22px;
+    gap: 18px;
+    width: 100%;
 }
 
 canvas {
@@ -125,19 +132,22 @@ canvas {
     cursor: url('marker.png') 0 30, crosshair;
 }
 
-.desne-akcije {
+.donje-akcije {
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
+    flex-wrap: wrap;
     justify-content: center;
-    gap: 12px;
-    min-width: 175px;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
 }
 
 .akcija-dugme {
-    width: 100%;
+    width: auto;
+    min-width: 170px;
     background-color: #f97316;
     border: none;
-    padding: 13px 16px;
+    padding: 12px 18px;
     font-size: 14px;
     font-weight: bold;
     color: #ffffff;
@@ -235,18 +245,4 @@ canvas {
 
 .modal-ponisti:hover {
     background-color: #0369a1;
-}
-
-@media (max-width: 960px) {
-    .radni-dio {
-        flex-direction: column;
-        align-items: center;
-    }
-
-    .desne-akcije {
-        flex-direction: row;
-        flex-wrap: wrap;
-        width: 100%;
-        max-width: 1020px;
-    }
 }
