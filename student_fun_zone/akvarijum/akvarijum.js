@@ -34,16 +34,16 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     const katalogRiba = {
-        zlatna_ribica: { naziv: "Zlatna ribica", slika: "zlatna_ribica.png", zona: "povrsina" },
-        flying_fish: { naziv: "Leteća riba", slika: "flying_fish.png", zona: "povrsina" },
-        jellyfish: { naziv: "Meduza", slika: "jellyfish.png", zona: "povrsina" },
-        salmon: { naziv: "Losos", slika: "salmon.png", zona: "sredina" },
-        yellowfin_tuna: { naziv: "Žutoperajna tuna", slika: "yellowfin_tuna.png", zona: "sredina" },
-        sailfish: { naziv: "Sabljarka", slika: "sailfish.png", zona: "sredina" },
-        blowfish: { naziv: "Riba napuhača", slika: "blowfish.png", zona: "sredina" },
-        turtle: { naziv: "Morska kornjača", slika: "turtle.png", zona: "sredina" },
-        shark: { naziv: "Ajkula", slika: "shark.png", zona: "dno" },
-        sea_snake: { naziv: "Morska zmija", slika: "sea_snake.png", zona: "dno" }
+        zlatna_ribica: { naziv: "Zlatna ribica", slika: "zlatna_ribica.png", zona: "povrsina", izvorniSmjer: -1 },
+        flying_fish: { naziv: "Leteća riba", slika: "flying_fish.png", zona: "povrsina", izvorniSmjer: 1 },
+        jellyfish: { naziv: "Meduza", slika: "jellyfish.png", zona: "povrsina", izvorniSmjer: 1 },
+        salmon: { naziv: "Losos", slika: "salmon.png", zona: "sredina", izvorniSmjer: -1 },
+        yellowfin_tuna: { naziv: "Žutoperajna tuna", slika: "yellowfin_tuna.png", zona: "sredina", izvorniSmjer: -1 },
+        sailfish: { naziv: "Sabljarka", slika: "sailfish.png", zona: "sredina", izvorniSmjer: -1 },
+        blowfish: { naziv: "Riba napuhača", slika: "blowfish.png", zona: "sredina", izvorniSmjer: -1 },
+        turtle: { naziv: "Morska kornjača", slika: "turtle.png", zona: "sredina", izvorniSmjer: 1 },
+        shark: { naziv: "Ajkula", slika: "shark.png", zona: "dno", izvorniSmjer: -1 },
+        sea_snake: { naziv: "Morska zmija", slika: "sea_snake.png", zona: "dno", izvorniSmjer: -1 }
     };
 
     const katalogUkrasa = {
@@ -123,6 +123,16 @@ document.addEventListener("DOMContentLoaded", function () {
         return "Dno";
     }
 
+    function dajIzvorniSmjer(stavka) {
+        if (typeof stavka.izvorniSmjer === "number") {
+            return stavka.izvorniSmjer;
+        }
+        if (stavka.vrsta && katalogRiba[stavka.vrsta]) {
+            return katalogRiba[stavka.vrsta].izvorniSmjer;
+        }
+        return 1;
+    }
+
     function sacuvajLokalno() {
         const podaci = {
             boja: bojaVode.value,
@@ -141,8 +151,9 @@ document.addEventListener("DOMContentLoaded", function () {
         const img = document.createElement("img");
         img.src = dajIzvorSlike(stavka.slika);
         img.alt = stavka.naziv;
-        if (stavka.tip === "riba" && stavka.smjer === -1) {
-            img.style.transform = "scaleX(-1)";
+        if (stavka.tip === "riba") {
+            const faktorOkreta = stavka.smjer * dajIzvorniSmjer(stavka);
+            img.style.transform = faktorOkreta === -1 ? "scaleX(-1)" : "scaleX(1)";
         }
 
         div.appendChild(img);
@@ -232,6 +243,7 @@ document.addEventListener("DOMContentLoaded", function () {
             naziv: podaci.naziv,
             slika: podaci.slika,
             zona: podaci.zona,
+            izvorniSmjer: podaci.izvorniSmjer,
             x: 40 + Math.floor(Math.random() * Math.max(120, akvarijumEl.clientWidth - 180)),
             y: pocetniYZaZonu(podaci.zona),
             smjer: Math.random() > 0.5 ? 1 : -1,
@@ -404,7 +416,8 @@ document.addEventListener("DOMContentLoaded", function () {
             domEl.style.left = stavka.x + "px";
             const img = domEl.querySelector("img");
             if (img) {
-                img.style.transform = stavka.smjer === -1 ? "scaleX(-1)" : "scaleX(1)";
+                const faktorOkreta = stavka.smjer * dajIzvorniSmjer(stavka);
+                img.style.transform = faktorOkreta === -1 ? "scaleX(-1)" : "scaleX(1)";
             }
         });
     }, 35);
@@ -459,9 +472,6 @@ document.addEventListener("DOMContentLoaded", function () {
             const okrenuto = img.style.transform === "scaleX(-1)";
 
             ctx.save();
-            if (domEl.classList.contains("ukras-stavka")) {
-                ctx.globalCompositeOperation = "multiply";
-            }
             if (okrenuto) {
                 ctx.translate(x + w, y);
                 ctx.scale(-1, 1);
