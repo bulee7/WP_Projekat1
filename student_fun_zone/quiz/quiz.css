@@ -4,26 +4,26 @@
 
 body {
     font-family: Arial, Helvetica, sans-serif;
-    background-color: #ffffff;
-    color: #0b2545;
+    background-color: #0b2545;
+    color: #ffffff;
     margin: 0;
-    padding: 4px 0 16px 0;
+    padding: 0;
 }
 
 .container {
     width: 100%;
     max-width: 1180px;
     margin: 0 auto;
-    background-color: #ffffff;
-    border: 2px solid #0b2545;
+    background-color: #0b2545;
+    border-top: 4px solid #f97316;
 }
 
 .kviz-zaglavlje {
     background-color: #0b2545;
     color: #ffffff;
     text-align: center;
-    padding: 12px 20px;
-    border-bottom: 4px solid #f97316;
+    padding: 14px 20px;
+    border-bottom: 3px solid #f97316;
 }
 
 h1 {
@@ -47,22 +47,23 @@ h1 {
 }
 
 #quizForm {
-    padding: 14px 24px 6px 24px;
+    padding: 16px 24px 10px 24px;
 }
 
 .question-block {
-    margin-bottom: 10px;
-    padding: 9px 14px;
-    background-color: #f0f9ff;
-    border: 1px solid #bae6fd;
+    margin-bottom: 11px;
+    padding: 10px 14px;
+    background-color: #132e54;
+    border: 1px solid #38bdf8;
+    border-radius: 5px;
 }
 
 .question-block h3 {
     font-size: 0.95rem;
-    color: #0b2545;
-    margin: 0 0 5px 0;
-    padding-bottom: 4px;
-    border-bottom: 1px solid #bae6fd;
+    color: #ffffff;
+    margin: 0 0 6px 0;
+    padding-bottom: 5px;
+    border-bottom: 1px solid #1e3a8a;
 }
 
 .status-oznaka {
@@ -71,7 +72,7 @@ h1 {
 }
 
 .status-oznaka.tacno {
-    color: #0284c7;
+    color: #38bdf8;
 }
 
 .status-oznaka.netacno {
@@ -81,20 +82,22 @@ h1 {
 .opcije-mreza {
     display: flex;
     flex-direction: column;
-    gap: 1px;
+    gap: 2px;
 }
 
 .question-block label {
     display: block;
     font-size: 0.9rem;
-    color: #0b2545;
+    color: #e2e8f0;
     line-height: 1.48;
     cursor: pointer;
-    padding: 1px 6px;
+    padding: 2px 6px;
+    border-radius: 3px;
 }
 
 .question-block label:hover {
-    background-color: #e0f2fe;
+    background-color: #1e3a8a;
+    color: #ffffff;
 }
 
 .question-block input[type="radio"],
@@ -109,13 +112,16 @@ h1 {
     justify-content: center;
     align-items: center;
     gap: 12px;
-    margin: 14px auto 12px auto;
+    margin: 16px auto 14px auto;
 }
 
-.submit-btn {
+.submit-btn,
+.reset-btn,
+.pdf-btn {
     background-color: #f97316;
     color: #ffffff;
-    border: none;
+    border: 1px solid #fed7aa;
+    border-radius: 4px;
     padding: 10px 22px;
     font-size: 0.92rem;
     cursor: pointer;
@@ -123,38 +129,10 @@ h1 {
     transition: background-color 0.2s ease;
 }
 
-.submit-btn:hover {
-    background-color: #ea580c;
-}
-
-.reset-btn {
-    background-color: #0284c7;
-    color: #ffffff;
-    border: none;
-    padding: 10px 20px;
-    font-size: 0.92rem;
-    cursor: pointer;
-    font-weight: bold;
-    transition: background-color 0.2s ease;
-}
-
-.reset-btn:hover {
-    background-color: #0369a1;
-}
-
-.pdf-btn {
-    background-color: #0b2545;
-    color: #ffffff;
-    border: none;
-    padding: 10px 20px;
-    font-size: 0.92rem;
-    cursor: pointer;
-    font-weight: bold;
-    transition: background-color 0.2s ease;
-}
-
+.submit-btn:hover,
+.reset-btn:hover,
 .pdf-btn:hover {
-    background-color: #1e3a5f;
+    background-color: #ea580c;
 }
 
 #result {
@@ -162,9 +140,9 @@ h1 {
     text-align: center;
     font-weight: bold;
     font-size: 1.02rem;
-    background-color: #0b2545;
+    background-color: #132e54;
     color: #ffffff;
     border-top: 3px solid #f97316;
-    padding: 10px 16px;
+    padding: 12px 16px;
     margin: 0;
 }

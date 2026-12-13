@@ -1,32 +1,32 @@
 document.addEventListener("DOMContentLoaded", function () {
     const alati = {
         bingo: {
-            naslov: "Student Fun Zone - Bingo",
+            naslov: "Student Fun Zone Zanimacija 1 - Bingo",
             putanja: "bingo/bingo.html",
             podrazumijevanaVisina: 880
         },
         quiz: {
-            naslov: "Student Fun Zone - Kviz",
+            naslov: "Student Fun Zone Zanimacija 2 - Kviz",
             putanja: "quiz/quiz.html",
             podrazumijevanaVisina: 960
         },
         whiteboard: {
-            naslov: "Student Fun Zone - Whiteboard",
+            naslov: "Student Fun Zone Zanimacija 3 - Whiteboard",	
             putanja: "white_board/white_board.html",
             podrazumijevanaVisina: 780
         },
         visionboard: {
-            naslov: "Student Fun Zone - Vision Board",
+            naslov: "Student Fun Zone Zanimacija 4 - Vision Board",
             putanja: "vision_board/vision_board.html",
             podrazumijevanaVisina: 840
         },
         kanban: {
-            naslov: "Student Fun Zone - Kanban Board",
+            naslov: "Student Fun Zone Zanimacija 5 - Kanban Board",
             putanja: "kanban_board/kanban_board.html",
             podrazumijevanaVisina: 820
         },
         akvarijum: {
-            naslov: "Student Fun Zone - Akvarijum",
+            naslov: "Student Fun Zone Zanimacija 6 - Akvarijum",
             putanja: "akvarijum/akvarijum.html",
             podrazumijevanaVisina: 860
         }
